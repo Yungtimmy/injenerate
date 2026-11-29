@@ -1,0 +1,31 @@
+# Build notes
+
+The design contract is [ARCHITECTURE.md](./ARCHITECTURE.md). The founder brief is [BRIEF.md](./BRIEF.md). This file is the map of the repo that was actually built.
+
+## Layout
+
+- `src/data/manifest.json` — source of truth, validated with zod when the app module loads and again by `npm test` / `npm run assets:check`
+- `public/traits/` — full-resolution PNGs. Used only when exporting at 2048
+- `public/preview/` — 1024 webp copies for the live preview and thumbnails. Regenerate with `npm run previews`
+- `src/lib/render.ts` — `layerDestination` and `paintCharacter`. Scale is not applied a second time
+- `src/components/Studio.tsx` — the studio UI ported from the design prototype
+
+## Scale
+
+Native width × `asset.scale` (default 1) must equal 3600. A 2400px cloth and a 3600px cloth are both drawn into the same output rectangle: `{ x: 0, y: 0, w: exportSize, h: exportSize }`.
+
+## Backgrounds
+
+Manifest image backgrounds, transparent, five solid colours (ink, ash, bone, ember, night), and a user-uploaded image. Uploads stay in the browser session; a shared `?c=` link restores traits, known backgrounds, and the 2048/1024 export size.
+
+## Commands
+
+```bash
+npm test
+npm run lint
+npm run typecheck
+npm run build
+npm run dev
+```
+
+`npm run build` is a static export (`output: 'export'`). It does not deploy.
