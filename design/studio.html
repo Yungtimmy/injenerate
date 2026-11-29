@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>INJENERATE studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* INJENERATE studio. Unslop pass after unslop by @heydamir (CC BY 4.0) */
+:root{
+  --deep:#12110f;--bg:#161513;--card:#1c1a18;--raised:#262421;--hi:#302d29;
+  --line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);
+  --t1:#efe9de;--t2:#aaa398;--t3:#8a847a;
+  --accent:#c9a14a;          /* tarnished gold from the armour art: selection + rarity marks only */
+  --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--t1);font:400 14px/20px var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--t3)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* shell */
+.app{display:grid;grid-template-rows:56px 1fr;height:100vh;min-height:640px}
+.top{display:flex;align-items:center;gap:12px;padding:0 16px 0 20px;border-bottom:1px solid var(--line);background:var(--deep)}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:.01em}
+.mark i{width:24px;height:24px;border-radius:6px;background:var(--t1);display:grid;place-items:center}
+.mark i b{width:10px;height:10px;border:2px solid var(--deep);border-radius:2px;transform:rotate(45deg)}
+.tag{font:400 12px/16px var(--mono);color:var(--t3);border:1px dashed var(--line2);border-radius:4px;padding:2px 6px}
+.sp{flex:1}
+.btn{height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;font-weight:500;transition:background-color .15s var(--ease),transform .15s var(--ease),color .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--raised);border:1px solid var(--line);color:var(--t1)}
+.btn.sec:hover{background:var(--hi)}
+.btn.pri{background:var(--t1);color:#161513;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.pri:hover{background:#f7f2e9}
+.btn.pri svg{stroke:#161513}
+.btn.ghost{color:var(--t2);padding:0 10px}
+.btn.ghost:hover{color:var(--t1);background:var(--raised)}
+
+.main{display:grid;grid-template-columns:272px 1fr 320px;min-height:0;min-width:0}
+.app>*{min-width:0}
+
+/* category rail */
+.rail{background:var(--deep);border-right:1px solid var(--line);overflow:auto;padding:12px 8px 24px}
+.rail h3,.panel h3{font:500 12px/16px var(--sans);color:var(--t3);padding:12px 12px 8px}
+.rail h3:first-child{padding-top:4px}
+.cat{display:grid;grid-template-columns:1fr auto;align-items:center;height:48px;padding:0 4px 0 12px;border-radius:10px;cursor:pointer;transition:background-color .15s var(--ease)}
+.cat+.cat{margin-top:2px}
+.cat:hover{background:var(--card)}
+.cat.on{background:var(--raised);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cat .n{font-weight:500;font-size:14px;line-height:18px}
+.cat .p{font-size:12px;line-height:16px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.cat.on .p{color:var(--t2)}
+.cat .ar{display:flex;gap:2px}
+.ab{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--t3);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.ab:hover{background:var(--hi);color:var(--t1)}
+.ab:active{transform:scale(.96)}
+
+/* stage */
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 32px;min-width:0;min-height:0}
+.frame{position:relative;width:min(100%,calc(100vh - 56px - 152px));aspect-ratio:1;max-width:720px}
+.canvasbox{position:absolute;inset:0;border-radius:4px;overflow:hidden;
+  background-color:#1f1d1a;background-image:conic-gradient(#272421 25%,transparent 0 50%,#272421 0 75%,transparent 0);background-size:24px 24px}
+.canvasbox.solid{background-image:none}
+canvas#view{position:absolute;inset:0;width:100%;height:100%}
+/* export boundary, quiet */
+.crop{position:absolute;width:16px;height:16px;border-color:var(--t3);border-style:solid;opacity:.7}
+.crop.tl{left:-12px;top:-12px;border-width:1.5px 0 0 1.5px}.crop.tr{right:-12px;top:-12px;border-width:1.5px 1.5px 0 0}
+.crop.bl{left:-12px;bottom:-12px;border-width:0 0 1.5px 1.5px}.crop.br{right:-12px;bottom:-12px;border-width:0 1.5px 1.5px 0}
+.ph{position:absolute;left:12px;top:12px}
+.stagemeta{display:flex;align-items:center;gap:12px;width:min(100%,calc(100vh - 56px - 152px));max-width:720px}
+.bgpick{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto;max-width:100%}
+.bgpick::-webkit-scrollbar{display:none}
+.bgpick .sw{flex:none;background-size:cover;background-position:center}
+.bgpick .div{width:1px;height:20px;background:var(--line2);flex:none;margin:0 2px}
+.sw{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);position:relative;transition:transform .15s var(--ease)}
+.sw:active{transform:scale(.94)}
+.sw.on::after{content:"";position:absolute;inset:-4px;border-radius:11px;border:1.5px solid var(--accent)}
+.sw.tr{background-color:#2c2a26;background-image:conic-gradient(#3b3833 25%,transparent 0 50%,#3b3833 0 75%,transparent 0);background-size:10px 10px}
+.sw.up{display:grid;place-items:center;color:var(--t3);background:var(--raised)}
+.sw.up svg{width:16px;height:16px}
+
+/* detail panel */
+.panel{border-left:1px solid var(--line);overflow:auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:20px;background:var(--bg)}
+.ph2{display:flex;align-items:baseline;justify-content:space-between}
+.ph2 h2{font:500 22px/28px var(--sans)}
+.cycler{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.cycler .ab{width:44px;height:44px;border-radius:10px;background:var(--raised);color:var(--t1)}
+.cycler .ab:hover{background:var(--hi)}
+.pick{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+.pick .big{width:120px;height:120px;border-radius:10px;background-color:#1f1d1a;border:1px solid var(--line)}
+.pick b{font-weight:500;font-size:16px;line-height:22px;margin-top:4px}
+.vars{display:flex;flex-wrap:wrap;gap:8px}
+.vars .sw{width:32px;height:32px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{aspect-ratio:1;border-radius:10px;background-color:#1f1d1a;border:1px solid var(--line);position:relative;transition:border-color .15s var(--ease)}
+.tile:hover{border-color:var(--line2)}
+.tile.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tile.none,.pick .big.none{display:grid;place-items:center;color:var(--t3)}
+.th{background-repeat:no-repeat}
+.meta{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.kv{gap:16px;display:flex;justify-content:space-between}
+.kv span:first-child{color:var(--t3)}
+.kv span:last-child{font-family:var(--mono);font-size:12px;color:var(--t2)}
+.lbl{font-size:12px;line-height:16px;color:var(--t3);margin-bottom:8px}
+
+/* phone */
+.chips,.mfoot,.mpick{display:none}
+@media (max-width:760px){
+  .app{grid-template-rows:52px auto;height:auto;min-height:100vh}
+  .top{padding:0 8px 0 16px}
+  .top .btn.pri,.top .tag,.top .btn.sec .t{display:none}
+  .top .btn.sec{width:36px;padding:0;justify-content:center}
+  .main{display:block}
+  .rail{display:none}
+  .stage{padding:16px 16px 0;gap:12px}
+  .frame{width:min(100%,44vh)}
+  .stagemeta{width:100%}
+  .crop{display:none}
+  .stagemeta{justify-content:space-between}
+  .stagemeta .mono.res{display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;background:var(--bg);position:sticky;top:0;z-index:3}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);white-space:nowrap;color:var(--t2);font-weight:500;flex:none}
+  .chip.on{background:var(--t1);color:#161513;border-color:var(--t1)}
+  .panel{border:0;padding:8px 16px 112px;gap:16px}
+  .panel .ph2 h2{font-size:20px}
+  .pick .big{width:96px;height:96px}
+  .meta{display:none}
+  .mfoot{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#16151300,#161513 30%);z-index:5}
+  .mfoot .btn{height:48px;flex:1;justify-content:center;font-size:15px;border-radius:12px}
+  .mfoot .btn.sec{flex:none;width:48px;padding:0}
+}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);opacity:0;background:var(--raised);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font-size:13px;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.toast{bottom:88px}}
+.szb{font:inherit;color:var(--t2);border-bottom:1px dashed var(--line2);transition:color .15s var(--ease)}.szb:hover{color:var(--t1)}
+/* signature: rarity marks, four engraved ticks filled to the trait's tier */
+.rr{display:inline-flex;gap:2px;align-items:center;vertical-align:middle}
+.rr i{width:3px;height:10px;border-radius:1px;background:var(--line2)}
+.rr.r1 i:nth-child(-n+1),.rr.r2 i:nth-child(-n+2),.rr.r3 i:nth-child(-n+3),.rr.r4 i{background:var(--accent)}
+.rr.r5 i{background:var(--t1)}
+.tier{display:inline-flex;gap:6px;align-items:center;font:400 12px/16px var(--mono);color:var(--t2)}
+.cat .p{display:flex;gap:8px;align-items:center}
+.cat .p .rr{flex:none}
+.tile .rr{position:absolute;right:5px;bottom:5px}
+.tile .rr i{height:6px;width:2px}
+.bgpick{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="mark"><i><b></b></i>INJENERATE</div>
+    <span class="tag">Placeholder art</span>
+    <div class="sp"></div>
+    <button class="btn sec" id="resetAll" title="Reset all"><svg class="i"><use href="#i-reset"/></svg><span class="t">Reset all</span></button>
+    <button class="btn pri" id="dlTop"><svg class="i"><use href="#i-dl"/></svg>Download character</button>
+  </header>
+  <div class="main">
+    <nav class="rail" id="rail" aria-label="Trait categories"></nav>
+    <section class="stage">
+      <div class="frame">
+        <div class="canvasbox" id="box"><canvas id="view"></canvas></div>
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <span class="tag ph" style="background:#161513cc">Placeholder art</span>
+      </div>
+      <div class="stagemeta">
+        <div class="bgpick" id="bgpick" role="radiogroup" aria-label="Background"></div>
+        <div class="sp"></div>
+        <span class="mono res">PNG · <button class="szb" id="szb" title="Export size">2048 × 2048</button> · <span id="bgname">transparent</span></span>
+      </div>
+    </section>
+    <div class="chips" id="chips"></div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+</div>
+<div class="mfoot">
+  <button class="btn sec" id="resetCatM" title="Reset this category"><svg class="i"><use href="#i-reset"/></svg></button>
+  <button class="btn pri" id="dlM"><svg class="i"><use href="#i-dl"/></svg>Download character</button>
+</div>
+<input type="file" id="bgfile" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+/* INJENERATE studio prototype. Data contract = ARCHITECTURE.md §3–6:
+   every trait is a 2048×2048 full-frame RGBA PNG listed in assets/manifest.json. No per-asset offsets. */
+const Q=new URLSearchParams(location.search),ASSET_ROOT=Q.get('root')||'assets/',THUMBS=!Q.get('root');
+/* UI-only presentation (not part of the manifest): rail sections and the thumbnail crop per category, in artboard px */
+const SECTION={body:'Traits',horns:'Traits',eyes:'Traits',clothing:'Traits'};
+const CROP={body:[260,320,1600],horns:[700,420,860],eyes:[560,900,460],clothing:[700,1150,1100]};
+const TIER={common:1,rare:2,epic:3,legendary:4,primordial:5};
+const tierOf=a=>{if(a&&a.tier)return String(a.tier).toLowerCase();const t=(a&&a.tags||[]).map(x=>x.replace('rarity:','').replace('lengendary','legendary').replace('primodial','primordial')).find(x=>x in TIER);return t||null;};
+const rr=a=>{const t=tierOf(a);return t?`<span class="rr r${TIER[t]}" title="${cap(t)}"><i></i><i></i><i></i><i></i></span>`:'';};
+let M,CATS,A,W;const state={active:'hair',pick:{},bg:null,size:2048};
+const cat=id=>CATS.find(c=>c.id===id);
+const byId=id=>A.find(a=>a.id===id);
+const assetsOf=id=>A.filter(a=>a.category===id).sort((a,b)=>a.displayOrder-b.displayOrder);
+const groupKey=a=>a.group||a.id;                       /* no group → its own group */
+const groupsOf=id=>{const g=[];for(const a of assetsOf(id)){const k=groupKey(a);if(!g.includes(k))g.push(k);}return cat(id).allowNone&&!cat(id).required?[null,...g]:g;};
+const pickOf=id=>state.pick[id]?byId(state.pick[id]):null;
+const resetCat=id=>{const c=cat(id);state.pick[id]=c.defaultAssetId??(c.required?assetsOf(id)[0].id:null);};
+function cycle(id,dir){
+  const gs=groupsOf(id),cur=pickOf(id),gi=gs.indexOf(cur?groupKey(cur):null),ng=gs[(gi+dir+gs.length)%gs.length];
+  if(ng===null){state.pick[id]=null;return}
+  const opts=assetsOf(id).filter(a=>groupKey(a)===ng);
+  state.pick[id]=((cur&&opts.find(a=>a.variant&&a.variant===cur.variant))||opts[0]).id;
+}
+/* §5 render order: sort by asset.layer ?? category.layer, then drop categories hidden by another pick */
+function renderStack(){
+  const picked=CATS.map(c=>pickOf(c.id)).filter(Boolean);
+  const hidden=new Set(picked.flatMap(a=>a.hides||[]));
+  return picked.filter(a=>!hidden.has(a.category)).sort((x,y)=>(x.layer??cat(x.category).layer)-(y.layer??cat(y.category).layer));
+}
+const imgs={},bgimgs={};
+const loadBg=b=>bgimgs[b.id]||(bgimgs[b.id]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=encodeURI(ASSET_ROOT+b.value);}));
+const url=a=>encodeURI(ASSET_ROOT+a.file);
+const load=a=>imgs[a.id]||(imgs[a.id]=new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url(a);}));
+async function composite(ctx,size,withBg){
+  ctx.clearRect(0,0,size,size);
+  const b=state.bg;
+  if(withBg&&b.kind==='color'){ctx.fillStyle=b.value;ctx.fillRect(0,0,size,size);}
+  if(withBg&&b.kind==='image'){const im=b.img||await loadBg(b),s=Math.max(size/im.width,size/im.height);ctx.drawImage(im,(size-im.width*s)/2,(size-im.height*s)/2,im.width*s,im.height*s);}
+  const stack=renderStack(),loaded=await Promise.all(stack.map(load));
+  loaded.forEach((im,k)=>{const a=stack[k],o=a.offset||{x:0,y:0},sc=a.scale||1,f=size/W;const dw=a.scale?im.naturalWidth*sc*f:size,dh=a.scale?im.naturalHeight*sc*f:size;ctx.drawImage(im,o.x*f,o.y*f,dw,dh);});
+}
+/* deterministic config hash (§6): sorted category:assetId + bg → FNV-1a, 8 hex */
+function configHash(){
+  const s=Object.keys(state.pick).sort().map(k=>k+':'+(state.pick[k]||'none')).join('|')+'|bg:'+(state.bg.id||'image');
+  let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return (h>>>0).toString(16).padStart(8,'0');
+}
+const view=document.getElementById('view');
+async function drawView(){const r=view.getBoundingClientRect(),d=Math.round(r.width*(devicePixelRatio||1));if(view.width!==d){view.width=d;view.height=d;}await composite(view.getContext('2d'),d,true);}
+async function download(){
+  const n=state.size,c=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(n,n):Object.assign(document.createElement('canvas'),{width:n,height:n});
+  await composite(c.getContext('2d'),n,state.bg.kind!=='transparent');
+  const blob=c.convertToBlob?await c.convertToBlob({type:'image/png'}):await new Promise(r=>c.toBlob(r,'image/png'));
+  const name=`injenerate-${configHash()}.png`,file=new File([blob],name,{type:'image/png'});
+  if(matchMedia('(max-width:760px)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  toast(`Saved ${name} · ${n} × ${n}`);
+}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
+
+/* variant chip colour: sampled from the PNG itself, so real assets need no extra field */
+const swatch={};
+async function swatchOf(a){if(swatch[a.id])return swatch[a.id];const im=await load(a),c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(im,0,0,64,64);const d=x.getImageData(0,0,64,64).data,h={};
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>200&&d[i]+d[i+1]+d[i+2]>120){const k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4);(h[k]=h[k]||[0,0,0,0]);h[k][0]++;h[k][1]+=d[i];h[k][2]+=d[i+1];h[k][3]+=d[i+2];}
+  const top=Object.values(h).sort((p,q)=>q[0]-p[0])[0]||[1,128,128,128];return swatch[a.id]=`rgb(${top[1]/top[0]|0},${top[2]/top[0]|0},${top[3]/top[0]|0})`;}
+
+/* ---------- UI ---------- */
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+function thumbStyle(c,a,T){
+  const [x,y,w]=(CROP[c.id]||[0,0,2048]).map(v=>v*W/2048),s=T/w,sz=W*s,pos=`${-x*s}px ${-y*s}px`,base=pickOf('body')||assetsOf('body')[0];
+  const L=[a?`url('${url(a)}')`:null,c.id!=='body'&&base?`url('${url(base)}')`:null].filter(Boolean);
+  return `background-image:${L.join(',')};background-size:${L.map(()=>sz+'px '+sz+'px').join(',')};background-position:${L.map(()=>pos).join(',')}`;
+}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const label=a=>a?a.name+(a.variant?' · '+cap(a.variant):''):'None';
+function renderRail(){
+  let h='',sec='';
+  for(const c of CATS){const s=SECTION[c.id]||'More';if(s!==sec){sec=s;h+=`<h3>${sec}</h3>`;}
+    h+=`<div class="cat${state.active===c.id?' on':''}" data-cat="${c.id}" tabindex="0"><div><div class="n">${c.label}</div><div class="p">${rr(pickOf(c.id))}<span>${label(pickOf(c.id))}</span></div></div><div class="ar"><button class="ab" data-cy="${c.id}" data-d="-1" aria-label="Previous ${c.label}">${ic('l')}</button><button class="ab" data-cy="${c.id}" data-d="1" aria-label="Next ${c.label}">${ic('r')}</button></div></div>`;}
+  h+=`<div class="cat${state.active==='_bg'?' on':''}" data-cat="_bg" tabindex="0"><div><div class="n">Background</div><div class="p">${rr(state.bg)}<span>${state.bg.id?state.bg.name:'Your image'}</span></div></div><div class="ar"><button class="ab" data-bgcy="-1" aria-label="Previous background">${ic('l')}</button><button class="ab" data-bgcy="1" aria-label="Next background">${ic('r')}</button></div></div>`;rail.innerHTML=h;
+  chips.innerHTML=CATS.map(c=>`<button class="chip${state.active===c.id?' on':''}" data-cat="${c.id}">${c.label}</button>`).join('')+`<button class="chip${state.active==='_bg'?' on':''}" data-cat="_bg">Background</button>`;
+}
+function renderPanel(){
+  if(state.active==='_bg')return renderBgPanel();
+  const c=cat(state.active),cur=pickOf(c.id),gs=groupsOf(c.id),gi=gs.indexOf(cur?groupKey(cur):null);
+  const vars=cur&&cur.group?assetsOf(c.id).filter(a=>a.group===cur.group&&a.variant):[];
+  const tiles=gs.map(g=>{const a=g===null?null:(assetsOf(c.id).filter(x=>groupKey(x)===g).find(x=>cur&&x.variant&&x.variant===cur.variant)||assetsOf(c.id).find(x=>groupKey(x)===g));const on=(cur?groupKey(cur):null)===g;
+    return a?`<button class="tile th${on?' on':''}" data-pick="${a.id}" title="${a.name}" style="${thumbStyle(c,a,64)}">${rr(a)}</button>`:`<button class="tile none${on?' on':''}" data-pick="" title="None">${ic('none')}</button>`;}).join('');
+  const hid=renderStack().length<CATS.map(x=>pickOf(x.id)).filter(Boolean).length?CATS.filter(x=>pickOf(x.id)&&!renderStack().includes(pickOf(x.id))).map(x=>x.label.toLowerCase()):[];
+  panel.innerHTML=`
+    <div class="ph2"><h2>${c.label}</h2><span class="mono">${gi+1} of ${gs.length}</span></div>
+    <div class="cycler">
+      <button class="ab" data-cy="${c.id}" data-d="-1" aria-label="Previous">${ic('l')}</button>
+      <div class="pick">${cur?`<div class="big th" style="${thumbStyle(c,cur,120)}"></div>`:`<div class="big none">${ic('none')}</div>`}<b>${cur?cur.name:'None'}</b><span class="tier">${rr(cur)}${cur?[cur.variant,tierOf(cur)&&!/^(common|rare|epic|legendary)$/i.test(cur.variant||'')?cap(tierOf(cur)):null].filter(Boolean).join(' · ')||'No variant':c.required?'Required':'Optional'}</span></div>
+      <button class="ab" data-cy="${c.id}" data-d="1" aria-label="Next">${ic('r')}</button>
+    </div>
+    ${vars.length?`<div><div class="lbl">${c.id==='body'?'Variant':'Material'}</div><div class="vars">${vars.map(v=>`<button class="sw${v.id===cur.id?' on':''}" data-pick="${v.id}" data-sw="${v.id}" title="${v.variant}" aria-label="${v.variant}"></button>`).join('')}</div></div>`:''}
+    <div><div class="lbl">All ${c.label.toLowerCase()}</div><div class="grid">${tiles}</div></div>
+    <button class="btn ghost" data-reset="${c.id}" style="align-self:flex-start">${ic('reset')}Reset ${c.label.toLowerCase()}</button>
+    <div class="meta">
+      <div class="kv"><span>Layer</span><span>${cur&&cur.layer!=null?cur.layer+' (asset override)':c.layer}</span></div>
+      <div class="kv"><span>Rule</span><span>${c.required?'required, has a default':'optional, can be empty'}</span></div>
+      ${cur&&cur.hides?`<div class="kv"><span>Hides</span><span>${cur.hides.join(', ')}</span></div>`:''}
+      ${hid.length?`<div class="kv"><span>Hidden now</span><span>${hid.join(', ')}</span></div>`:''}
+      <div class="kv"><span>Rarity</span><span>${tierOf(cur)?cap(tierOf(cur)):'not set'}</span></div>
+      <div class="kv"><span>File</span><span>${cur?cur.file:'none'}</span></div>
+      <div class="kv"><span>Shortcuts</span><span>← → cycle · ↑ ↓ category</span></div>
+    </div>`;
+  panel.querySelectorAll('[data-sw]').forEach(async b=>b.style.background=await swatchOf(byId(b.dataset.sw)));
+  requestAnimationFrame(()=>panel.querySelectorAll('.tile.th').forEach(t=>t.setAttribute('style',thumbStyle(c,byId(t.dataset.pick),t.clientWidth))));
+}
+const bgThumb=b=>b.kind==='color'?`background:${b.value}`:b.kind==='image'?`background-image:url('${encodeURI(ASSET_ROOT+(THUMBS?b.value.replace(/\.png$/,'.thumb.jpg'):b.value))}');background-size:cover;background-position:center`:'';
+function renderBgPanel(){
+  const bgs=M.backgrounds,i=bgs.findIndex(b=>b.id===state.bg.id),cur=i>=0?bgs[i]:null,up=!cur;
+  const tile=(b,k)=>b.kind==='transparent'?`<button class="tile none${state.bg.id===b.id?' on':''}" data-bg="${k}" title="Transparent">${ic('none')}</button>`:`<button class="tile${state.bg.id===b.id?' on':''}" data-bg="${k}" title="${b.name}" style="${bgThumb(b)}">${rr(b)}</button>`;
+  panel.innerHTML=`
+    <div class="ph2"><h2>Background</h2><span class="mono">${up?'Your image':(i+1)+' of '+bgs.length}</span></div>
+    <div class="cycler">
+      <button class="ab" data-bgcy="-1" aria-label="Previous">${ic('l')}</button>
+      <div class="pick">${cur&&cur.kind!=='transparent'?`<div class="big" style="${bgThumb(cur)}"></div>`:up?`<div class="big" style="background-image:url('${state.bg.img.src}');background-size:cover;background-position:center"></div>`:`<div class="big none">${ic('none')}</div>`}<b>${up?'Your image':cur.name}</b><span class="tier">${rr(cur)}${cur?(tierOf(cur)?cap(tierOf(cur)):cur.kind==='color'?'Solid colour':cur.kind==='transparent'?'No background':'Image'):'Uploaded, not saved'}</span></div>
+      <button class="ab" data-bgcy="1" aria-label="Next">${ic('r')}</button>
+    </div>
+    <div><div class="lbl">Plain</div><div class="grid">${bgs.map((b,k)=>b.kind!=='image'?tile(b,k):'').join('')}<button class="tile none${up?' on':''}" data-bg="up" title="Upload image">${ic('img')}</button></div></div>
+    <div><div class="lbl">Scenes</div><div class="grid">${bgs.map((b,k)=>b.kind==='image'?tile(b,k):'').join('')}</div></div>
+    <button class="btn ghost" data-bgreset="1" style="align-self:flex-start">${ic('reset')}Reset background</button>
+    <div class="meta">
+      <div class="kv"><span>Layer</span><span>0 (always behind)</span></div>
+      <div class="kv"><span>Rule</span><span>optional, defaults to transparent</span></div>
+      <div class="kv"><span>Rarity</span><span>${tierOf(cur)?cap(tierOf(cur)):'not set'}</span></div>
+      <div class="kv"><span>File</span><span>${cur&&cur.kind==='image'?cur.value:'none'}</span></div>
+    </div>`;
+}
+function renderBg(){
+  const bgs=M.backgrounds,sw=(b,i)=>`<button class="sw${b.kind==='transparent'?' tr':''}${state.bg.id===b.id?' on':''}" data-bg="${i}" title="${b.name}${tierOf(b)?' · '+cap(tierOf(b)):''}" aria-label="${b.name}" style="${b.kind==='color'?'background:'+b.value:b.kind==='image'?`background-image:url('${encodeURI(ASSET_ROOT+(THUMBS?b.value.replace(/\.png$/,'.thumb.jpg'):b.value))}')`:''}"></button>`;
+  const all=bgs.map((b,i)=>[b,i]),plain=all.filter(([b])=>b.kind!=='image'),img=all.filter(([b])=>b.kind==='image');
+  bgpick.innerHTML=plain.map(([b,i])=>sw(b,i)).join('')+(img.length?'<span class="div"></span>':'')+img.map(([b,i])=>sw(b,i)).join('')+`<span class="div"></span><button class="sw up${state.bg.kind==='image'&&!state.bg.id?' on':''}" data-bg="up" title="Upload image" aria-label="Upload image">${ic('img')}</button>`;
+  box.classList.toggle('solid',state.bg.kind!=='transparent');
+  box.style.backgroundColor=state.bg.kind==='color'?state.bg.value:'';
+  bgname.textContent=state.bg.kind==='image'&&!state.bg.id?'your image':state.bg.name.toLowerCase()+(tierOf(state.bg)?' · '+tierOf(state.bg):'');
+  szb.textContent=`${state.size} × ${state.size}`;
+  const on=bgpick.querySelector('.on');if(on&&!renderBg.done){renderBg.done=1;on.scrollIntoView({inline:'center',block:'nearest'});}
+}
+function syncUrl(){const sel=Object.fromEntries(Object.entries(state.pick).filter(([,v])=>v));const q=new URLSearchParams(location.search);q.set('c',btoa(JSON.stringify({s:sel,bg:state.bg.id||'transparent'})));history.replaceState(null,'','?'+q);}
+function render(){renderRail();renderPanel();renderBg();drawView();syncUrl();
+  /* preload ±1 neighbour in each category so arrows feel instant (§6) */
+  for(const c of CATS){const gs=groupsOf(c.id),cur=pickOf(c.id),gi=gs.indexOf(cur?groupKey(cur):null);[gs[(gi+1)%gs.length],gs[(gi-1+gs.length)%gs.length]].forEach(g=>{const a=g&&assetsOf(c.id).find(x=>groupKey(x)===g);a&&load(a).catch(()=>{});});}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-cy],[data-pick],[data-reset],[data-cat],[data-bg],[data-bgcy],[data-bgreset]');if(!t)return;
+  if(t.dataset.bgcy){e.stopPropagation();state.active='_bg';const b=M.backgrounds,i=b.findIndex(x=>x.id===state.bg.id);state.bg=b[(i+ +t.dataset.bgcy+b.length)%b.length];render();return}
+  if(t.dataset.bgreset){state.bg=M.backgrounds[0];render();return}
+  if(t.dataset.cy){e.stopPropagation();state.active=t.dataset.cy;cycle(t.dataset.cy,+t.dataset.d);}
+  else if(t.dataset.pick!==undefined){state.pick[state.active]=t.dataset.pick||null;}
+  else if(t.dataset.reset){resetCat(t.dataset.reset);}
+  else if(t.dataset.cat){state.active=t.dataset.cat;}
+  else if(t.dataset.bg){if(t.dataset.bg==='up'){bgfile.click();return}state.bg=M.backgrounds[+t.dataset.bg];}
+  render();
+});
+bgfile.onchange=()=>{const f=bgfile.files[0];if(!f)return;const i=new Image();i.onload=()=>{state.bg={kind:'image',img:i,name:'image'};render();};i.src=URL.createObjectURL(f);};
+resetAll.onclick=()=>{CATS.forEach(c=>resetCat(c.id));render();toast('Back to the default character');};
+resetCatM.onclick=()=>{resetCat(state.active);render();};
+szb.onclick=()=>{state.size=state.size===2048?1024:2048;renderBg();};
+dlTop.onclick=dlM.onclick=download;
+document.addEventListener('keydown',e=>{
+  if(!CATS||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  const i=CATS.findIndex(c=>c.id===state.active);
+  if(state.active==='_bg'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const b=M.backgrounds,j=b.findIndex(x=>x.id===state.bg.id);state.bg=b[(j+(e.key==='ArrowLeft'?-1:1)+b.length)%b.length];render();e.preventDefault();return}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){cycle(state.active,e.key==='ArrowLeft'?-1:1);render();e.preventDefault();}
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){state.active=CATS[(i+(e.key==='ArrowUp'?-1:1)+CATS.length)%CATS.length].id;render();e.preventDefault();}
+});
+addEventListener('resize',()=>CATS&&drawView());
+(async()=>{
+  M=await (await fetch(Q.get('manifest')||ASSET_ROOT+'manifest.json')).json();window.MANIFEST=M;
+  W=M.canvas.width;[...M.assets,...M.backgrounds].forEach(x=>x.name=x.name.replace(/\s*\((common|rare|epic|legendary|lengendary|primordial|primodial)\)/i,'')); /* tier shows as rarity marks, not in the name */CATS=[...M.categories].sort((a,b)=>a.displayOrder-b.displayOrder);A=M.assets;
+  CATS.forEach(c=>resetCat(c.id));state.bg=M.backgrounds[0];
+  if(!A.some(a=>!(a.tags||[]).includes('placeholder')))document.body.classList.add('is-placeholder');else document.querySelectorAll('.tag').forEach(t=>t.remove());
+  const q=new URLSearchParams(location.search);
+  if(q.get('c')){try{const s=JSON.parse(atob(q.get('c')));CATS.forEach(c=>state.pick[c.id]=null);Object.assign(state.pick,s.s);state.bg=M.backgrounds.find(b=>b.id===s.bg)||state.bg;}catch(e){}}
+  /* demo hooks for screenshots: ?pick=hair:hair-afro-black,accessory:accessory-chain&active=clothing&bg=gold */
+  if(q.get('pick'))q.get('pick').split(',').forEach(p=>{const[k,v]=p.split(':');state.pick[k]=v==='none'?null:v;});
+  if(q.get('active'))state.active=q.get('active');
+  if(q.get('bg'))state.bg=M.backgrounds.find(b=>b.id===q.get('bg'))||state.bg;
+  window.composite=composite;window.renderStack=renderStack;window.state=state;
+  render();
+})();
+</script>
+</body>
+</html>
