@@ -2,10 +2,11 @@
 
 import {
   backgroundChoiceLabel,
+  backgroundChoiceName,
   backgroundOptions,
   type BackgroundChoice,
 } from "@/lib/backgrounds";
-import { cap, displayName, tierOf } from "@/lib/format";
+import { cap, tierOf } from "@/lib/format";
 import { previewPublicPath } from "@/lib/paths";
 import { Icon } from "@/components/Icon";
 import { Rarity } from "@/components/Rarity";
@@ -43,7 +44,7 @@ export function BackgroundPanel({
   const options = backgroundOptions();
   const index = Math.max(0, options.findIndex((option) => option.id === backgroundId));
   const current = options[index] ?? options[0];
-  const label = current.kind === "upload" && uploadUrl ? "Your image" : backgroundChoiceLabel(current.id);
+  const label = current.kind === "upload" && uploadUrl ? "Your image" : backgroundChoiceName(current.id);
   const tier = tierOf(current);
 
   return (
@@ -68,7 +69,7 @@ export function BackgroundPanel({
           <b>{label}</b>
           <span className="tier">
             <Rarity item={current} />
-            {tier ? cap(tier) : current.kind === "upload" ? "Your file" : current.kind === "transparent" ? "No fill" : "Solid"}
+            {tier ? cap(tier) : current.kind === "upload" ? "Your file" : current.kind === "transparent" ? "Transparent PNG" : "Solid"}
           </span>
         </div>
         <button type="button" className="ab" aria-label="Next" onClick={() => onCycle(1)}>
@@ -80,7 +81,7 @@ export function BackgroundPanel({
         <div className="grid">
           {options.map((option) => {
             const on = option.id === current.id;
-            const name = option.kind === "upload" ? "Upload" : displayName(option.name);
+            const name = backgroundChoiceLabel(option.id);
             const checker = option.kind === "transparent" || (option.kind === "upload" && !uploadUrl);
             return (
               <button

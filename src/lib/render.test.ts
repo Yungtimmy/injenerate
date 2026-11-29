@@ -64,6 +64,45 @@ describe("render box", () => {
     ]);
   });
 
+  it("exports the selected background image into the png", async () => {
+    const found = assetById("body-abyss-flesh-epic");
+    if (!found) throw new Error("missing body");
+    const asset = found;
+    const size = 64;
+    const trait = await loadImage(traitDiskPath(asset.file));
+
+    async function render(file: string | null) {
+      const backgroundImage = file ? await loadImage(traitDiskPath(file)) : null;
+      const canvas = createCanvas(size, size);
+      const ctx = canvas.getContext("2d");
+      paintCharacter(ctx as unknown as PaintContext, {
+        size,
+        artboard: manifest.canvas.width,
+        withBackground: Boolean(file),
+        background: file ? { kind: "image" } : { kind: "transparent" },
+        backgroundImage,
+        layers: [{ asset, image: trait }],
+      });
+      const png = canvas.toBuffer("image/png");
+      const decoded = await loadImage(png);
+      const view = createCanvas(size, size);
+      const viewCtx = view.getContext("2d");
+      viewCtx.drawImage(decoded, 0, 0);
+      return viewCtx.getImageData(0, 0, size, size).data;
+    }
+
+    const ash = await render("background/ash-common.png");
+    const blue = await render("background/fallen-blue-common.png");
+    const clear = await render(null);
+    const corner = 0;
+    expect(Array.from(clear.slice(corner, corner + 4))[3]).toBe(0);
+    const ashCorner = Array.from(ash.slice(corner, corner + 4));
+    const blueCorner = Array.from(blue.slice(corner, corner + 4));
+    expect(ashCorner[3]).toBe(255);
+    expect(blueCorner[3]).toBe(255);
+    expect(ashCorner).not.toEqual(blueCorner);
+  });
+
   it("draws a 2400px cloth layer into the same full-canvas box as a 3600px cloth", () => {
     const small = assetById(CLOTH_2400);
     const large = assetById(CLOTH_3600);

@@ -1,5 +1,5 @@
 import { categories, manifest, type Background } from "@/lib/manifest";
-import { displayName, tierOf, type TierName } from "@/lib/format";
+import { cap, displayName, tierOf, type TierName } from "@/lib/format";
 
 /** Studio solids. Image backgrounds stay in the manifest. */
 export const SOLID_BACKGROUNDS: Background[] = [
@@ -64,7 +64,11 @@ export function backgroundOptions(): BackgroundChoice[] {
     ...manifest.backgrounds.filter((background) => background.kind === "color").map(asChoice),
     ...SOLID_BACKGROUNDS.map(asChoice),
   ];
-  const transparent = manifest.backgrounds.filter((background) => background.kind === "transparent").map(asChoice);
+  const transparentSources = manifest.backgrounds.filter((background) => background.kind === "transparent");
+  const transparent: BackgroundChoice[] =
+    transparentSources.length > 0
+      ? transparentSources.map((background) => ({ ...asChoice(background), name: "None (transparent)" }))
+      : [{ id: "bg-transparent", name: "None (transparent)", kind: "transparent" }];
   return [
     ...images,
     ...colors,
@@ -77,10 +81,22 @@ export function backgroundChoiceById(id: string): BackgroundChoice | null {
   return backgroundOptions().find((option) => option.id === id) ?? null;
 }
 
-export function backgroundChoiceLabel(id: string): string {
+/** Name only. The panel heading uses this; the tier sits on the rarity line. */
+export function backgroundChoiceName(id: string): string {
   if (id === UPLOAD_BACKGROUND_ID) return "Upload";
   const choice = backgroundChoiceById(id);
-  return choice ? displayName(choice.name) : "Background";
+  if (!choice) return "Background";
+  if (choice.kind === "transparent") return "None (transparent)";
+  return displayName(choice.name);
+}
+
+/** Rail label, same shape as the other categories: name, then the tier. */
+export function backgroundChoiceLabel(id: string): string {
+  const name = backgroundChoiceName(id);
+  const choice = backgroundChoiceById(id);
+  const tier = choice ? tierOf(choice) : null;
+  if (!tier || choice?.kind === "transparent" || choice?.kind === "upload") return name;
+  return `${name} · ${cap(tier)}`;
 }
 
 export function cycleBackgroundId(current: string, dir: -1 | 1): string {
@@ -102,7 +118,10 @@ export function resolveBackground(id: string, uploadUrl?: string | null): Resolv
   }
   const found = backgroundById(id) ?? backgroundById(defaultBackgroundId());
   if (!found) {
-    return { id: "bg-transparent", name: "Transparent", kind: "transparent", tier: null };
+    return { id: "bg-transparent", name: "None (transparent)", kind: "transparent", tier: null };
+  }
+  if (found.kind === "transparent") {
+    return { id: found.id, name: "None (transparent)", kind: "transparent", tier: null };
   }
   return {
     id: found.id,

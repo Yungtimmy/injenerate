@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assetById, groupKey, groupsOf } from "@/lib/manifest";
-import { backgroundOptions, defaultBackgroundId } from "@/lib/backgrounds";
+import { backgroundChoiceLabel, backgroundOptions, defaultBackgroundId } from "@/lib/backgrounds";
 import { initialStudioState, mulberry32, selectionReducer } from "@/lib/selection";
 
 function groupOf(assetId: string | null): string | null {
@@ -68,7 +68,9 @@ describe("selection", () => {
     const options = backgroundOptions();
     expect(options.filter((option) => option.kind === "image")).toHaveLength(21);
     expect(options.at(-1)?.kind).toBe("upload");
-    expect(options.some((option) => option.kind === "transparent")).toBe(true);
+    const none = options.find((option) => option.kind === "transparent");
+    expect(none).toBeTruthy();
+    expect(backgroundChoiceLabel(none!.id)).toBe("None (transparent)");
     expect(options.some((option) => option.kind === "color")).toBe(true);
 
     let state = initialStudioState();
