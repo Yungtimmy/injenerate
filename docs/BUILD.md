@@ -16,7 +16,7 @@ Native width × `asset.scale` (default 1) must equal 3600. A 2400px cloth and a 
 
 ## Backgrounds
 
-Manifest image backgrounds, transparent, five solid colours (ink, ash, bone, ember, night), and a user-uploaded image. Uploads stay in the browser session; a shared `?c=` link restores traits, known backgrounds, and the 2048/1024 export size.
+Background is a rail category. The list is every manifest image (the default is the first of those), then solid colours, transparent, and upload. Export draws that background first, full-frame, then the trait stack. Uploads stay in the browser session; a shared `?c=` link restores traits, known backgrounds, and the 2048/1024 export size.
 
 ## Commands
 

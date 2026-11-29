@@ -9,7 +9,14 @@ import {
   groupsOf,
   type Asset,
 } from "@/lib/manifest";
-import { defaultBackgroundId, isKnownBackground, UPLOAD_BACKGROUND_ID } from "@/lib/backgrounds";
+import {
+  BACKGROUND_CATEGORY_ID,
+  backgroundOptions,
+  cycleBackgroundId,
+  defaultBackgroundId,
+  isKnownBackground,
+  UPLOAD_BACKGROUND_ID,
+} from "@/lib/backgrounds";
 import { tierOf, tierWeight } from "@/lib/format";
 
 export const EXPORT_SIZES = [2048, 1024] as const;
@@ -65,6 +72,17 @@ export function weightedPick<T>(items: Array<{ item: T; weight: number }>, rng: 
   return items[items.length - 1].item;
 }
 
+export function randomBackgroundId(rng: () => number): string {
+  const choices = backgroundOptions().filter((option) => option.kind !== "upload");
+  return weightedPick(
+    choices.map((option) => ({
+      item: option.id,
+      weight: option.kind === "image" ? tierWeight(tierOf(option)) : option.kind === "transparent" ? 4 : 3,
+    })),
+    rng,
+  );
+}
+
 export function randomPick(rng: () => number): Record<string, string | null> {
   const pick: Record<string, string | null> = {};
   for (const category of categories) {
@@ -87,23 +105,34 @@ export function randomPick(rng: () => number): Record<string, string | null> {
 export function selectionReducer(state: StudioState, action: StudioAction): StudioState {
   switch (action.type) {
     case "active": {
-      if (!categoryById(action.categoryId)) return state;
+      if (action.categoryId !== BACKGROUND_CATEGORY_ID && !categoryById(action.categoryId)) return state;
       return { ...state, activeId: action.categoryId };
     }
     case "size":
       return { ...state, exportSize: action.exportSize };
     case "background": {
       if (action.backgroundId !== UPLOAD_BACKGROUND_ID && !isKnownBackground(action.backgroundId)) return state;
-      return { ...state, backgroundId: action.backgroundId };
+      return { ...state, activeId: BACKGROUND_CATEGORY_ID, backgroundId: action.backgroundId };
     }
     case "resetAll":
-      return { ...state, pick: defaultPick() };
+      return { ...state, pick: defaultPick(), backgroundId: defaultBackgroundId() };
     case "reset": {
+      if (action.categoryId === BACKGROUND_CATEGORY_ID) {
+        return { ...state, backgroundId: defaultBackgroundId() };
+      }
       const category = categoryById(action.categoryId);
       if (!category) return state;
       return { ...state, pick: { ...state.pick, [category.id]: defaultAssetId(category) } };
     }
     case "set": {
+      if (action.categoryId === BACKGROUND_CATEGORY_ID) {
+        if (!action.assetId || action.assetId === UPLOAD_BACKGROUND_ID) {
+          if (action.assetId !== UPLOAD_BACKGROUND_ID) return state;
+          return { ...state, activeId: BACKGROUND_CATEGORY_ID, backgroundId: UPLOAD_BACKGROUND_ID };
+        }
+        if (!isKnownBackground(action.assetId)) return state;
+        return { ...state, activeId: BACKGROUND_CATEGORY_ID, backgroundId: action.assetId };
+      }
       const category = categoryById(action.categoryId);
       if (!category) return state;
       if (action.assetId == null) {
@@ -115,6 +144,13 @@ export function selectionReducer(state: StudioState, action: StudioAction): Stud
       return { ...state, pick: { ...state.pick, [category.id]: asset.id } };
     }
     case "cycle": {
+      if (action.categoryId === BACKGROUND_CATEGORY_ID) {
+        return {
+          ...state,
+          activeId: BACKGROUND_CATEGORY_ID,
+          backgroundId: cycleBackgroundId(state.backgroundId, action.dir),
+        };
+      }
       const category = categoryById(action.categoryId);
       if (!category) return state;
       const groups = groupsOf(category.id);
@@ -129,7 +165,7 @@ export function selectionReducer(state: StudioState, action: StudioAction): Stud
       return { ...state, activeId: category.id, pick: { ...state.pick, [category.id]: nextId } };
     }
     case "randomize":
-      return { ...state, pick: randomPick(action.rng) };
+      return { ...state, pick: randomPick(action.rng), backgroundId: randomBackgroundId(action.rng) };
     case "hydrate":
       return action.state;
     default:

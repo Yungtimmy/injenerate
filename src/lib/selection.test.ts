@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assetById, groupKey, groupsOf } from "@/lib/manifest";
+import { backgroundOptions, defaultBackgroundId } from "@/lib/backgrounds";
 import { initialStudioState, mulberry32, selectionReducer } from "@/lib/selection";
 
 function groupOf(assetId: string | null): string | null {
@@ -55,9 +56,44 @@ describe("selection", () => {
     const a = selectionReducer(initialStudioState(), { type: "randomize", rng: mulberry32(7) });
     const b = selectionReducer(initialStudioState(), { type: "randomize", rng: mulberry32(7) });
     expect(a.pick).toEqual(b.pick);
+    expect(a.backgroundId).toBe(b.backgroundId);
     expect(a.pick.body).toBeTruthy();
     expect(a.pick.eyes).toBeTruthy();
+    expect(backgroundOptions().some((option) => option.id === a.backgroundId && option.kind !== "upload")).toBe(true);
     const c = selectionReducer(initialStudioState(), { type: "randomize", rng: mulberry32(8) });
     expect(c.pick).not.toEqual(a.pick);
+  });
+
+  it("cycles every background, including the 21 images, and wraps", () => {
+    const options = backgroundOptions();
+    expect(options.filter((option) => option.kind === "image")).toHaveLength(21);
+    expect(options.at(-1)?.kind).toBe("upload");
+    expect(options.some((option) => option.kind === "transparent")).toBe(true);
+    expect(options.some((option) => option.kind === "color")).toBe(true);
+
+    let state = initialStudioState();
+    expect(state.backgroundId).toBe(defaultBackgroundId());
+    expect(options[0].id).toBe(state.backgroundId);
+    expect(options[0].kind).toBe("image");
+
+    const seen = [state.backgroundId];
+    for (let i = 0; i < options.length; i += 1) {
+      state = selectionReducer(state, { type: "cycle", categoryId: "background", dir: 1 });
+      seen.push(state.backgroundId);
+    }
+    expect(seen[seen.length - 1]).toBe(seen[0]);
+    expect(new Set(seen)).toEqual(new Set(options.map((option) => option.id)));
+
+    const back = selectionReducer(state, { type: "cycle", categoryId: "background", dir: -1 });
+    expect(back.backgroundId).toBe(options[options.length - 1].id);
+
+    state = selectionReducer(state, { type: "set", categoryId: "background", assetId: "bg-transparent" });
+    expect(state.backgroundId).toBe("bg-transparent");
+    state = selectionReducer(state, { type: "reset", categoryId: "background" });
+    expect(state.backgroundId).toBe(defaultBackgroundId());
+    state = selectionReducer(state, { type: "cycle", categoryId: "background", dir: 1 });
+    state = selectionReducer(state, { type: "resetAll" });
+    expect(state.backgroundId).toBe(defaultBackgroundId());
+    expect(state.pick).toEqual(initialStudioState().pick);
   });
 });

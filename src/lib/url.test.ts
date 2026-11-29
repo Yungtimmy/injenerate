@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { initialStudioState, selectionReducer } from "@/lib/selection";
 import { configHash, exportFilename } from "@/lib/export";
+import { defaultBackgroundId } from "@/lib/backgrounds";
 import { decodeConfig, encodeConfig } from "@/lib/url";
 
 describe("url state", () => {
@@ -16,6 +17,14 @@ describe("url state", () => {
     expect(decoded?.pick).toEqual(state.pick);
     expect(decoded?.backgroundId).toBe("bg-color-ember");
     expect(decoded?.exportSize).toBe(1024);
+  });
+
+  it("round-trips the default image background", () => {
+    const state = initialStudioState();
+    expect(state.backgroundId).toBe(defaultBackgroundId());
+    expect(state.backgroundId.startsWith("bg-") && state.backgroundId !== "bg-transparent").toBe(true);
+    const decoded = decodeConfig(encodeConfig(state));
+    expect(decoded?.backgroundId).toBe(state.backgroundId);
   });
 
   it("restores required defaults when the payload omits them and ignores garbage", () => {

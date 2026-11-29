@@ -38,6 +38,32 @@ function paintBox(assetId: string, size: number) {
 }
 
 describe("render box", () => {
+  it("draws an image background first, full-frame, then the trait", () => {
+    const asset = assetById(CLOTH_3600);
+    if (!asset) throw new Error("missing cloth");
+    const calls: Array<{ who: string; x: number; y: number; w: number; h: number }> = [];
+    const ctx: PaintContext = {
+      fillStyle: "",
+      clearRect() {},
+      fillRect() {},
+      drawImage(image, x, y, w, h) {
+        calls.push({ who: image.width === 3600 ? "background" : "trait", x, y, w, h });
+      },
+    };
+    paintCharacter(ctx, {
+      size: 2048,
+      artboard: 3600,
+      withBackground: true,
+      background: { kind: "image" },
+      backgroundImage: { width: 3600, height: 3600 },
+      layers: [{ asset, image: { width: 2400, height: 2400 } }],
+    });
+    expect(calls).toEqual([
+      { who: "background", x: 0, y: 0, w: 2048, h: 2048 },
+      { who: "trait", x: 0, y: 0, w: 2048, h: 2048 },
+    ]);
+  });
+
   it("draws a 2400px cloth layer into the same full-canvas box as a 3600px cloth", () => {
     const small = assetById(CLOTH_2400);
     const large = assetById(CLOTH_3600);
