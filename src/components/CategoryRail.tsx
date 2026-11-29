@@ -36,6 +36,7 @@ export function CategoryRail({
     const previousSection = previousId ? (SECTION[previousId] ?? "More") : "";
     const showHeading = nextSection !== previousSection;
     const asset = assetById(pick[category.id]);
+    const label = selectionLabel(pick[category.id]);
     const row = (
       <div
         key={category.id}
@@ -50,11 +51,13 @@ export function CategoryRail({
           }
         }}
       >
-        <div>
+        <div className="min-w-0">
           <div className="n">{category.label}</div>
           <div className="p">
             <Rarity item={asset} />
-            <span>{selectionLabel(pick[category.id])}</span>
+            <span className="min-w-0 truncate" title={label}>
+              {label}
+            </span>
           </div>
         </div>
         <div className="ar">

@@ -206,7 +206,7 @@ svg.i {
 
 .cat {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   height: 48px;
   padding: 0 4px 0 12px;
@@ -238,13 +238,11 @@ svg.i {
   display: flex;
   gap: 8px;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   font-size: 12px;
   line-height: 16px;
   color: var(--t3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 150px;
 }
 
 .cat.on .p {
