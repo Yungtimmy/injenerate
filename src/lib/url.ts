@@ -1,14 +1,13 @@
 import { assetById, categories, defaultAssetId } from "@/lib/manifest";
 import { defaultBackgroundId, isKnownBackground } from "@/lib/backgrounds";
-import { initialStudioState, isExportSize, type StudioState } from "@/lib/selection";
+import { initialStudioState, type StudioState } from "@/lib/selection";
 
 type UrlPayload = {
   s?: Record<string, string | null>;
   bg?: string;
-  size?: number;
 };
 
-export function encodeConfig(state: Pick<StudioState, "pick" | "backgroundId" | "exportSize">): string {
+export function encodeConfig(state: Pick<StudioState, "pick" | "backgroundId">): string {
   const selection: Record<string, string> = {};
   for (const [categoryId, assetId] of Object.entries(state.pick)) {
     if (assetId) selection[categoryId] = assetId;
@@ -16,7 +15,6 @@ export function encodeConfig(state: Pick<StudioState, "pick" | "backgroundId" | 
   const payload: UrlPayload = {
     s: selection,
     bg: state.backgroundId,
-    size: state.exportSize,
   };
   const json = JSON.stringify(payload);
   if (typeof btoa === "function") return btoa(json);
@@ -48,13 +46,11 @@ export function decodeConfig(raw: string): StudioState | null {
 
     const backgroundId =
       typeof payload.bg === "string" && isKnownBackground(payload.bg) ? payload.bg : defaultBackgroundId();
-    const exportSize = typeof payload.size === "number" && isExportSize(payload.size) ? payload.size : base.exportSize;
 
     return {
       pick,
       activeId: base.activeId,
       backgroundId,
-      exportSize,
     };
   } catch {
     return null;

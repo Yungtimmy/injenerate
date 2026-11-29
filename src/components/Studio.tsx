@@ -13,7 +13,7 @@ import {
 import { loadPreview } from "@/lib/draw";
 import { compositePngBlob } from "@/lib/draw";
 import { exportFilename } from "@/lib/export";
-import { initialStudioState, selectionReducer, type ExportSize, type StudioAction, type StudioState } from "@/lib/selection";
+import { initialStudioState, selectionReducer, type StudioAction, type StudioState } from "@/lib/selection";
 import { decodeConfig, encodeConfig } from "@/lib/url";
 import { BackgroundPanel } from "@/components/BackgroundPanel";
 import { CategoryChips, CategoryRail } from "@/components/CategoryRail";
@@ -147,7 +147,6 @@ export function Studio() {
     setBusy(true);
     try {
       const blob = await compositePngBlob({
-        size: state.exportSize,
         layers: stack,
         background,
       });
@@ -168,18 +167,13 @@ export function Studio() {
       link.download = name;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`Saved ${name} · ${state.exportSize} × ${state.exportSize}`);
+      showToast(`Saved ${name}`);
     } catch (error) {
       console.error(error);
       showToast("Could not export the PNG");
     } finally {
       setBusy(false);
     }
-  };
-
-  const toggleSize = () => {
-    const exportSize: ExportSize = state.exportSize === 2048 ? 1024 : 2048;
-    dispatch({ type: "size", exportSize });
   };
 
   return (
@@ -213,9 +207,6 @@ export function Studio() {
         >
           <Icon name="reset" />
           <span className="t">Reset all</span>
-        </button>
-        <button type="button" className="size-toggle" id="szb" title="Export size" onClick={toggleSize}>
-          {state.exportSize}
         </button>
         <DownloadButton id="dlTop" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
       </header>
@@ -260,9 +251,6 @@ export function Studio() {
           onClick={() => dispatch({ type: "reset", categoryId: state.activeId })}
         >
           <Icon name="reset" />
-        </button>
-        <button type="button" className="size-toggle" title="Export size" onClick={toggleSize}>
-          {state.exportSize}
         </button>
         <DownloadButton id="dlM" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
       </div>

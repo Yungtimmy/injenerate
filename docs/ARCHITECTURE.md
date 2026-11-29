@@ -6,7 +6,7 @@ Owner: Tebas · Master Engineer · Draft 2026-11-29 · Status: v1 built off this
 
 `asset.scale` maps a file's **native** pixels onto `manifest.canvas` (2400 × 1.5 = 3600, 1200 × 3 = 3600). It is not a multiplier on the output. Every trait is a full-frame square, so preview and export stretch each layer to the full destination (`drawImage(img, 0, 0, size, size)`). Multiplying the destination by `scale`, as an earlier studio prototype did, paints 2400px layers 1.5× too large and clips them off the canvas.
 
-The running app exports **2048** or **1024**, which stays under the mobile Safari canvas limit. The artboard remains 3600². Repo layout: `public/traits/` (full-resolution PNGs, export only), `public/preview/` (1024 webp for preview and thumbnails), `src/data/manifest.json`. Injective minting is a seam only (`docs/INJECTIVE.md`). Randomize is included; trait locking and wallets are not.
+The running app exports **2048** only, which stays under the mobile Safari canvas limit. The artboard remains 3600². Repo layout: `public/traits/` (full-resolution PNGs, export only), `public/preview/` (1024 webp for preview and thumbnails), `src/data/manifest.json`. Injective minting is a seam only (`docs/INJECTIVE.md`). Randomize is included; trait locking and wallets are not.
 
 ## 1. Goals and non-goals
 - v1: build a character by stacking transparent PNG layers, cycle traits with arrows, see a live preview, reset one or all, and export a real composite PNG.

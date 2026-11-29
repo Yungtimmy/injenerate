@@ -1,8 +1,5 @@
-import type { ExportSize } from "@/lib/selection";
-import { EXPORT_SIZES } from "@/lib/selection";
-
-export { EXPORT_SIZES };
-export type { ExportSize };
+/** Download size. There is no 1024 option. */
+export const EXPORT_PX = 2048;
 
 /**
  * Deterministic fingerprint: sorted `category:assetId` plus background.

@@ -345,23 +345,6 @@ canvas#view {
   border-width: 0 1.5px 1.5px 0;
 }
 
-.size-toggle {
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--raised);
-  color: var(--t2);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.size-toggle:hover {
-  color: var(--t1);
-  background: var(--hi);
-}
-
 .sw {
   width: 28px;
   height: 28px;
@@ -579,14 +562,6 @@ canvas#view {
   }
   .crop {
     display: none;
-  }
-  .top .size-toggle {
-    display: none;
-  }
-  .mfoot .size-toggle {
-    height: 48px;
-    padding: 0 12px;
-    border-radius: 12px;
   }
   .chips {
     display: flex;

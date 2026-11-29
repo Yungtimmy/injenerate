@@ -5,18 +5,24 @@ import { defaultBackgroundId } from "@/lib/backgrounds";
 import { decodeConfig, encodeConfig } from "@/lib/url";
 
 describe("url state", () => {
-  it("round-trips a character, background, and export size", () => {
+  it("round-trips a character and background without an export size", () => {
     let state = initialStudioState();
     state = selectionReducer(state, { type: "cycle", categoryId: "clothing", dir: 1 });
     state = selectionReducer(state, { type: "set", categoryId: "horns", assetId: null });
     state = selectionReducer(state, { type: "background", backgroundId: "bg-ash-common" });
-    state = selectionReducer(state, { type: "size", exportSize: 1024 });
 
-    const decoded = decodeConfig(encodeConfig(state));
+    const encoded = encodeConfig(state);
+    const payload = JSON.parse(Buffer.from(encoded, "base64").toString("utf8")) as Record<string, unknown>;
+    expect(payload).not.toHaveProperty("size");
+    const decoded = decodeConfig(encoded);
     expect(decoded).not.toBeNull();
     expect(decoded?.pick).toEqual(state.pick);
     expect(decoded?.backgroundId).toBe("bg-ash-common");
-    expect(decoded?.exportSize).toBe(1024);
+    expect(decoded).not.toHaveProperty("exportSize");
+
+    const legacy = Buffer.from(JSON.stringify({ ...payload, size: 1024 }), "utf8").toString("base64");
+    expect(decodeConfig(legacy)?.backgroundId).toBe("bg-ash-common");
+    expect(decodeConfig(legacy)).not.toHaveProperty("exportSize");
   });
 
   it("round-trips the default transparent background", () => {
@@ -31,7 +37,6 @@ describe("url state", () => {
     const encoded = encodeConfig({
       pick: { clothing: "clothing-cloak", horns: null, body: null, eyes: null },
       backgroundId: "bg-transparent",
-      exportSize: 2048,
     });
     const payload = JSON.parse(Buffer.from(encoded, "base64").toString("utf8")) as { s: Record<string, string> };
     delete payload.s.body;

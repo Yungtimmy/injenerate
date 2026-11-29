@@ -19,18 +19,10 @@ import {
 } from "@/lib/backgrounds";
 import { tierOf, tierWeight } from "@/lib/format";
 
-export const EXPORT_SIZES = [2048, 1024] as const;
-export type ExportSize = (typeof EXPORT_SIZES)[number];
-
-export function isExportSize(value: number): value is ExportSize {
-  return value === 2048 || value === 1024;
-}
-
 export type StudioState = {
   pick: Record<string, string | null>;
   activeId: string;
   backgroundId: string;
-  exportSize: ExportSize;
 };
 
 export type StudioAction =
@@ -40,7 +32,6 @@ export type StudioAction =
   | { type: "resetAll" }
   | { type: "active"; categoryId: string }
   | { type: "background"; backgroundId: string }
-  | { type: "size"; exportSize: ExportSize }
   | { type: "randomize"; rng: () => number }
   | { type: "hydrate"; state: StudioState };
 
@@ -49,7 +40,6 @@ export function initialStudioState(): StudioState {
     pick: defaultPick(),
     activeId: categories[0]?.id ?? "body",
     backgroundId: defaultBackgroundId(),
-    exportSize: 2048,
   };
 }
 
@@ -108,8 +98,6 @@ export function selectionReducer(state: StudioState, action: StudioAction): Stud
       if (action.categoryId !== BACKGROUND_CATEGORY_ID && !categoryById(action.categoryId)) return state;
       return { ...state, activeId: action.categoryId };
     }
-    case "size":
-      return { ...state, exportSize: action.exportSize };
     case "background": {
       if (action.backgroundId !== UPLOAD_BACKGROUND_ID && !isKnownBackground(action.backgroundId)) return state;
       return { ...state, activeId: BACKGROUND_CATEGORY_ID, backgroundId: action.backgroundId };
