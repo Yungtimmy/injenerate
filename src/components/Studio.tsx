@@ -12,7 +12,6 @@ import {
 } from "@/lib/backgrounds";
 import { loadPreview } from "@/lib/draw";
 import { compositePngBlob } from "@/lib/draw";
-import { displayName } from "@/lib/format";
 import { exportFilename } from "@/lib/export";
 import { initialStudioState, selectionReducer, type ExportSize, type StudioAction, type StudioState } from "@/lib/selection";
 import { decodeConfig, encodeConfig } from "@/lib/url";
@@ -183,10 +182,6 @@ export function Studio() {
     dispatch({ type: "size", exportSize });
   };
 
-  const bgName = background.objectUrl
-    ? "your image"
-    : `${displayName(background.name).toLowerCase()}${background.tier ? ` · ${background.tier}` : ""}`;
-
   return (
     <div className="app">
       <header className="top">
@@ -219,6 +214,9 @@ export function Studio() {
           <Icon name="reset" />
           <span className="t">Reset all</span>
         </button>
+        <button type="button" className="size-toggle" id="szb" title="Export size" onClick={toggleSize}>
+          {state.exportSize}
+        </button>
         <DownloadButton id="dlTop" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
       </header>
       <div className="main">
@@ -231,15 +229,6 @@ export function Studio() {
         />
         <section className="stage">
           <Preview layers={stack} background={background} />
-          <div className="stagemeta">
-            <span className="mono res">
-              PNG ·{" "}
-              <button type="button" className="szb" id="szb" title="Export size" onClick={toggleSize}>
-                {state.exportSize} × {state.exportSize}
-              </button>{" "}
-              · <span id="bgname">{bgName}</span>
-            </span>
-          </div>
         </section>
         <CategoryChips activeId={state.activeId} onActive={(categoryId) => dispatch({ type: "active", categoryId })} />
         {state.activeId === BACKGROUND_CATEGORY_ID ? (
@@ -271,6 +260,9 @@ export function Studio() {
           onClick={() => dispatch({ type: "reset", categoryId: state.activeId })}
         >
           <Icon name="reset" />
+        </button>
+        <button type="button" className="size-toggle" title="Export size" onClick={toggleSize}>
+          {state.exportSize}
         </button>
         <DownloadButton id="dlM" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
       </div>
