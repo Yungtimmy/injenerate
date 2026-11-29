@@ -1,0 +1,37 @@
+{
+  "name": "injenerate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INJENERATE v1 — off-chain NFT character builder. Stack trait layers, preview live, download a composite PNG.",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "tsx scripts/check-assets.ts",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "previews": "tsx scripts/generate-previews.ts",
+    "assets:check": "tsx scripts/check-assets.ts"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "@tailwindcss/postcss": "^4.1.11",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "eslint": "^9.29.0",
+    "eslint-config-next": "^16.4.6",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.1.11",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
