@@ -1,15 +1,6 @@
 import { categories, manifest, type Background } from "@/lib/manifest";
 import { cap, displayName, tierOf, type TierName } from "@/lib/format";
 
-/** Studio solids. Image backgrounds stay in the manifest. */
-export const SOLID_BACKGROUNDS: Background[] = [
-  { id: "bg-color-ink", name: "Ink", kind: "color", value: "#12110f" },
-  { id: "bg-color-ash", name: "Ash", kind: "color", value: "#4a453e" },
-  { id: "bg-color-bone", name: "Bone", kind: "color", value: "#e4d9c8" },
-  { id: "bg-color-ember", name: "Ember", kind: "color", value: "#7c3b2d" },
-  { id: "bg-color-night", name: "Night", kind: "color", value: "#1a2233" },
-];
-
 export const UPLOAD_BACKGROUND_ID = "bg-upload";
 export const BACKGROUND_CATEGORY_ID = "background";
 
@@ -33,7 +24,6 @@ export type ResolvedBackground = {
 
 const catalog = new Map<string, Background>();
 for (const background of manifest.backgrounds) catalog.set(background.id, background);
-for (const background of SOLID_BACKGROUNDS) catalog.set(background.id, background);
 
 export function backgroundById(id: string): Background | null {
   return catalog.get(id) ?? null;
@@ -54,30 +44,34 @@ function asChoice(background: Background): BackgroundChoice {
   };
 }
 
+const UPLOAD_CHOICE: BackgroundChoice = { id: UPLOAD_BACKGROUND_ID, name: "Upload", kind: "upload" };
+
 /**
- * Rail order: every manifest image, then solid colours, transparent, and upload.
- * Images stay a real category; the studio extras sit at the end of the same list.
+ * Arrow cycle, manifest order: None (transparent), then the 21 scene images.
+ * Upload is a Plain tile, not a step on the arrows (same as the design reference).
  */
 export function backgroundOptions(): BackgroundChoice[] {
-  const images = manifest.backgrounds.filter((background) => background.kind === "image").map(asChoice);
-  const colors = [
-    ...manifest.backgrounds.filter((background) => background.kind === "color").map(asChoice),
-    ...SOLID_BACKGROUNDS.map(asChoice),
-  ];
   const transparentSources = manifest.backgrounds.filter((background) => background.kind === "transparent");
   const transparent: BackgroundChoice[] =
     transparentSources.length > 0
       ? transparentSources.map((background) => ({ ...asChoice(background), name: "None (transparent)" }))
       : [{ id: "bg-transparent", name: "None (transparent)", kind: "transparent" }];
-  return [
-    ...images,
-    ...colors,
-    ...transparent,
-    { id: UPLOAD_BACKGROUND_ID, name: "Upload", kind: "upload" },
-  ];
+  const images = manifest.backgrounds.filter((background) => background.kind === "image").map(asChoice);
+  return [...transparent, ...images];
+}
+
+/** Plain group: None/transparent, then upload your own. */
+export function plainBackgrounds(): BackgroundChoice[] {
+  return [...backgroundOptions().filter((option) => option.kind !== "image"), UPLOAD_CHOICE];
+}
+
+/** Scenes group: the Drive image backgrounds. */
+export function sceneBackgrounds(): BackgroundChoice[] {
+  return backgroundOptions().filter((option) => option.kind === "image");
 }
 
 export function backgroundChoiceById(id: string): BackgroundChoice | null {
+  if (id === UPLOAD_BACKGROUND_ID) return UPLOAD_CHOICE;
   return backgroundOptions().find((option) => option.id === id) ?? null;
 }
 
@@ -101,14 +95,14 @@ export function backgroundChoiceLabel(id: string): string {
 
 export function cycleBackgroundId(current: string, dir: -1 | 1): string {
   const options = backgroundOptions();
-  let index = options.findIndex((option) => option.id === current);
-  if (index < 0) index = 0;
+  const index = options.findIndex((option) => option.id === current);
+  if (index < 0) return dir < 0 ? options[options.length - 1].id : options[0].id;
   return options[(index + dir + options.length) % options.length].id;
 }
 
-/** Background, then the manifest categories, in rail and keyboard order. */
+/** Trait categories, then Background as the 5th rail item and phone chip. */
 export function studioCategoryIds(): string[] {
-  return [BACKGROUND_CATEGORY_ID, ...categories.map((category) => category.id)];
+  return [...categories.map((category) => category.id), BACKGROUND_CATEGORY_ID];
 }
 
 export function resolveBackground(id: string, uploadUrl?: string | null): ResolvedBackground {
@@ -132,9 +126,8 @@ export function resolveBackground(id: string, uploadUrl?: string | null): Resolv
   };
 }
 
-/** First manifest image. The studio never opens on an empty background. */
+/** Design reference: background defaults to transparent (manifest backgrounds[0]). */
 export function defaultBackgroundId(): string {
-  const image = manifest.backgrounds.find((background) => background.kind === "image");
-  if (!image) throw new Error("manifest has no image background");
-  return image.id;
+  const none = backgroundOptions().find((option) => option.kind === "transparent");
+  return none?.id ?? backgroundOptions()[0].id;
 }

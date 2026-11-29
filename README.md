@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the dev server. Arrows cycle traits (optional categories include None). Background is a category in the same rail: all 21 image backgrounds, then solid colours, transparent, and upload. It starts on a real image, resets with the character, and is drawn first at full frame. Download Character writes `injenerate-<hash>.png` at 2048 or 1024. The URL `?c=` restores that character.
+Open the dev server. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Download Character writes `injenerate-<hash>.png` at 2048 or 1024. The URL `?c=` restores that character.
 
 Keyboard: ← → cycle the active category, ↑ ↓ change category.
 

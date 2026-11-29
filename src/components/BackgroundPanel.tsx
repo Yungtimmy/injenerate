@@ -1,15 +1,44 @@
 "use client";
 
 import {
+  backgroundChoiceById,
   backgroundChoiceLabel,
   backgroundChoiceName,
   backgroundOptions,
+  plainBackgrounds,
+  sceneBackgrounds,
   type BackgroundChoice,
 } from "@/lib/backgrounds";
 import { cap, tierOf } from "@/lib/format";
 import { previewPublicPath } from "@/lib/paths";
 import { Icon } from "@/components/Icon";
 import { Rarity } from "@/components/Rarity";
+
+function ChoiceTile({
+  option,
+  on,
+  onPick,
+}: {
+  option: BackgroundChoice;
+  on: boolean;
+  onPick: () => void;
+}) {
+  const plain = option.kind !== "image";
+  const name = option.kind === "upload" ? "Upload image" : backgroundChoiceLabel(option.id);
+  return (
+    <button
+      type="button"
+      className={plain ? (on ? "tile none on" : "tile none") : on ? "tile th on" : "tile th"}
+      title={name}
+      style={option.kind === "image" ? tileStyle(option, null) : undefined}
+      onClick={onPick}
+    >
+      {option.kind === "upload" ? <Icon name="img" /> : null}
+      {option.kind === "transparent" ? <Icon name="none" /> : null}
+      {option.kind === "image" ? <Rarity item={option} /> : null}
+    </button>
+  );
+}
 
 function tileStyle(option: BackgroundChoice, uploadUrl: string | null): Record<string, string> | undefined {
   if (option.kind === "image" && option.value) {
@@ -41,19 +70,20 @@ export function BackgroundPanel({
   onReset: () => void;
   onUpload: () => void;
 }) {
-  const options = backgroundOptions();
-  const index = Math.max(0, options.findIndex((option) => option.id === backgroundId));
-  const current = options[index] ?? options[0];
-  const label = current.kind === "upload" && uploadUrl ? "Your image" : backgroundChoiceName(current.id);
-  const tier = tierOf(current);
+  const cycle = backgroundOptions();
+  const plain = plainBackgrounds();
+  const scenes = sceneBackgrounds();
+  const index = cycle.findIndex((option) => option.id === backgroundId);
+  const current = backgroundChoiceById(backgroundId) ?? cycle[0];
+  const uploaded = current.kind === "upload";
+  const label = uploaded && uploadUrl ? "Your image" : backgroundChoiceName(current.id);
+  const tier = tierOf(current.kind === "upload" ? null : current);
 
   return (
     <aside className="panel" id="panel">
       <div className="ph2">
         <h2>Background</h2>
-        <span className="mono">
-          {index + 1} of {options.length}
-        </span>
+        <span className="mono">{uploaded ? "Your image" : `${index + 1} of ${cycle.length}`}</span>
       </div>
       <div className="cycler">
         <button type="button" className="ab" aria-label="Previous" onClick={() => onCycle(-1)}>
@@ -61,15 +91,16 @@ export function BackgroundPanel({
         </button>
         <div className="pick">
           <div
-            className={current.kind === "transparent" || (current.kind === "upload" && !uploadUrl) ? "big tr" : "big th"}
+            className={current.kind === "transparent" || (uploaded && !uploadUrl) ? "big none" : "big th"}
             style={tileStyle(current, uploadUrl)}
           >
-            {current.kind === "upload" && !uploadUrl ? <Icon name="img" /> : null}
+            {current.kind === "transparent" ? <Icon name="none" /> : null}
+            {uploaded && !uploadUrl ? <Icon name="img" /> : null}
           </div>
           <b>{label}</b>
           <span className="tier">
             <Rarity item={current} />
-            {tier ? cap(tier) : current.kind === "upload" ? "Your file" : current.kind === "transparent" ? "Transparent PNG" : "Solid"}
+            {tier ? cap(tier) : uploaded ? "Uploaded, not saved" : "No background"}
           </span>
         </div>
         <button type="button" className="ab" aria-label="Next" onClick={() => onCycle(1)}>
@@ -77,33 +108,31 @@ export function BackgroundPanel({
         </button>
       </div>
       <div>
-        <div className="lbl">All backgrounds</div>
+        <div className="lbl">Plain</div>
         <div className="grid">
-          {options.map((option) => {
-            const on = option.id === current.id;
-            const name = backgroundChoiceLabel(option.id);
-            const checker = option.kind === "transparent" || (option.kind === "upload" && !uploadUrl);
-            return (
-              <button
-                type="button"
-                key={option.id}
-                className={checker ? (on ? "tile tr on" : "tile tr") : on ? "tile th on" : "tile th"}
-                title={name}
-                style={tileStyle(option, uploadUrl)}
-                onClick={() => (option.kind === "upload" ? onUpload() : onSet(option.id))}
-              >
-                {option.kind === "upload" && !uploadUrl ? <Icon name="img" /> : <Rarity item={option} />}
-              </button>
-            );
-          })}
+          {plain.map((option) => (
+            <ChoiceTile
+              key={option.id}
+              option={option}
+              on={option.id === current.id}
+              onPick={() => (option.kind === "upload" ? onUpload() : onSet(option.id))}
+            />
+          ))}
         </div>
       </div>
-      {current.kind === "upload" ? (
-        <button type="button" className="btn ghost" style={{ alignSelf: "flex-start" }} onClick={onUpload}>
-          <Icon name="img" />
-          Choose image
-        </button>
-      ) : null}
+      <div>
+        <div className="lbl">Scenes</div>
+        <div className="grid">
+          {scenes.map((option) => (
+            <ChoiceTile
+              key={option.id}
+              option={option}
+              on={option.id === current.id}
+              onPick={() => onSet(option.id)}
+            />
+          ))}
+        </div>
+      </div>
       <button type="button" className="btn ghost" style={{ alignSelf: "flex-start" }} onClick={onReset}>
         <Icon name="reset" />
         Reset background
@@ -111,11 +140,11 @@ export function BackgroundPanel({
       <div className="meta">
         <div className="kv">
           <span>Layer</span>
-          <span>0 (behind the character)</span>
+          <span>0 (always behind)</span>
         </div>
         <div className="kv">
           <span>Rule</span>
-          <span>drawn first, full frame</span>
+          <span>optional, defaults to transparent</span>
         </div>
         <div className="kv">
           <span>Rarity</span>

@@ -4,7 +4,7 @@ import { assetById, categories, type Category } from "@/lib/manifest";
 import {
   BACKGROUND_CATEGORY_ID,
   backgroundById,
-  backgroundChoiceLabel,
+  backgroundChoiceName,
 } from "@/lib/backgrounds";
 import { cap, displayName } from "@/lib/format";
 import { Icon } from "@/components/Icon";
@@ -29,8 +29,8 @@ type RailEntry = { id: string; label: string };
 
 function railEntries(): RailEntry[] {
   return [
-    { id: BACKGROUND_CATEGORY_ID, label: "Background" },
     ...categories.map((category) => ({ id: category.id, label: category.label })),
+    { id: BACKGROUND_CATEGORY_ID, label: "Background" },
   ];
 }
 
@@ -54,7 +54,7 @@ export function CategoryRail({
     const previousSection = previousId ? (SECTION[previousId] ?? "More") : "";
     const showHeading = nextSection !== previousSection;
     const asset = category.id === BACKGROUND_CATEGORY_ID ? backgroundById(backgroundId) : assetById(pick[category.id]);
-    const label = category.id === BACKGROUND_CATEGORY_ID ? backgroundChoiceLabel(backgroundId) : selectionLabel(pick[category.id]);
+    const label = category.id === BACKGROUND_CATEGORY_ID ? backgroundChoiceName(backgroundId) : selectionLabel(pick[category.id]);
     const row = (
       <div
         key={category.id}
@@ -126,8 +126,8 @@ export function CategoryChips({
   onActive: (categoryId: string) => void;
 }) {
   const entries: Category[] = [
-    { id: BACKGROUND_CATEGORY_ID, label: "Background", layer: 0, displayOrder: 0, required: true, allowNone: false },
     ...categories,
+    { id: BACKGROUND_CATEGORY_ID, label: "Background", layer: 0, displayOrder: 0, required: false, allowNone: true },
   ];
   return (
     <div className="chips" id="chips">

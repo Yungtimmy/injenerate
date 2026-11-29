@@ -593,6 +593,9 @@ canvas#view {
   .crop {
     display: none;
   }
+  .stagemeta .mono.res {
+    display: none;
+  }
   .chips {
     display: flex;
     gap: 8px;

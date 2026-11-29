@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { assetById, groupKey, groupsOf } from "@/lib/manifest";
-import { backgroundChoiceLabel, backgroundOptions, defaultBackgroundId } from "@/lib/backgrounds";
+import {
+  backgroundChoiceLabel,
+  backgroundOptions,
+  defaultBackgroundId,
+  plainBackgrounds,
+  sceneBackgrounds,
+  studioCategoryIds,
+} from "@/lib/backgrounds";
 import { initialStudioState, mulberry32, selectionReducer } from "@/lib/selection";
 
 function groupOf(assetId: string | null): string | null {
@@ -66,17 +73,23 @@ describe("selection", () => {
 
   it("cycles every background, including the 21 images, and wraps", () => {
     const options = backgroundOptions();
+    const scenes = sceneBackgrounds();
+    const plain = plainBackgrounds();
+    expect(scenes).toHaveLength(21);
+    expect(scenes.every((option) => option.kind === "image")).toBe(true);
+    expect(plain.map((option) => option.kind)).toEqual(["transparent", "upload"]);
     expect(options.filter((option) => option.kind === "image")).toHaveLength(21);
-    expect(options.at(-1)?.kind).toBe("upload");
+    expect(options.some((option) => option.kind === "upload" || option.kind === "color")).toBe(false);
     const none = options.find((option) => option.kind === "transparent");
     expect(none).toBeTruthy();
     expect(backgroundChoiceLabel(none!.id)).toBe("None (transparent)");
-    expect(options.some((option) => option.kind === "color")).toBe(true);
+    expect(studioCategoryIds().at(-1)).toBe("background");
+    expect(studioCategoryIds().slice(0, 4)).toEqual(["body", "clothing", "eyes", "horns"]);
 
     let state = initialStudioState();
     expect(state.backgroundId).toBe(defaultBackgroundId());
     expect(options[0].id).toBe(state.backgroundId);
-    expect(options[0].kind).toBe("image");
+    expect(options[0].kind).toBe("transparent");
 
     const seen = [state.backgroundId];
     for (let i = 0; i < options.length; i += 1) {
