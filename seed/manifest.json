@@ -1,0 +1,1700 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 3600,
+    "height": 3600
+  },
+  "notes": {
+    "source": "Build source is traits/ (cleaned). assets/ is the untouched Drive mirror. See traits/RENAMES.md. manifest.mirror.json is the pre-clean snapshot.",
+    "canvas": "Majority artboard is 3600×3600, not 2048. 47 assets are 2400×2400 (scale 1.5) and body/ash-flesh.png is 1200×1200 (scale 3). Export and preview must use manifest.canvas and honour asset.scale.",
+    "missingCategories": [
+      "hair",
+      "mouth",
+      "shoes",
+      "mask",
+      "accessory",
+      "face_detail",
+      "pet",
+      "expression"
+    ],
+    "hornsLayer": 85
+  },
+  "categories": [
+    {
+      "id": "body",
+      "label": "Body",
+      "layer": 20,
+      "displayOrder": 1,
+      "required": true,
+      "allowNone": false,
+      "defaultAssetId": "body-abyss-flesh-epic"
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing",
+      "layer": 40,
+      "displayOrder": 2,
+      "required": false,
+      "allowNone": true,
+      "defaultAssetId": "clothing-ash-cloth-common"
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes",
+      "layer": 60,
+      "displayOrder": 3,
+      "required": true,
+      "allowNone": false,
+      "defaultAssetId": "eyes-abyss-flame-eyes"
+    },
+    {
+      "id": "horns",
+      "label": "Horns",
+      "layer": 85,
+      "displayOrder": 4,
+      "required": false,
+      "allowNone": true,
+      "defaultAssetId": "horns-m-c-obsidian-rare"
+    }
+  ],
+  "assets": [
+    {
+      "id": "body-abyss-flesh-epic",
+      "name": "Abyss Flesh (epic)",
+      "category": "body",
+      "file": "body/abyss-flesh-epic.png",
+      "displayOrder": 1,
+      "group": "abyss-flesh",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "body/abyss-flesh-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-abyss-flesh-legendary",
+      "name": "Abyss Flesh (legendary)",
+      "category": "body",
+      "file": "body/abyss-flesh-legendary.png",
+      "displayOrder": 2,
+      "group": "abyss-flesh",
+      "variant": "legendary",
+      "scale": 1.5,
+      "tags": [
+        "legendary",
+        "needs-scale"
+      ],
+      "src": "body/abyss-flesh-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "body-abyss-flesh-rare",
+      "name": "Abyss Flesh (rare)",
+      "category": "body",
+      "file": "body/abyss-flesh-rare.png",
+      "displayOrder": 3,
+      "group": "abyss-flesh",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/abyss-flesh-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-abyss-flesh",
+      "name": "Abyss Flesh",
+      "category": "body",
+      "file": "body/abyss-flesh.png",
+      "displayOrder": 4,
+      "group": "abyss-flesh",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/abyss-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-ash-flesh-epic",
+      "name": "Ash Flesh (epic)",
+      "category": "body",
+      "file": "body/ash-flesh-epic.png",
+      "displayOrder": 5,
+      "group": "ash-flesh",
+      "variant": "epic",
+      "scale": 1.5,
+      "tags": [
+        "epic",
+        "needs-scale"
+      ],
+      "src": "body/ash-flesh-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-ash-flesh-legendary",
+      "name": "Ash Flesh (legendary)",
+      "category": "body",
+      "file": "body/ash-flesh-legendary.png",
+      "displayOrder": 6,
+      "group": "ash-flesh",
+      "variant": "legendary",
+      "scale": 1.5,
+      "tags": [
+        "legendary",
+        "needs-scale"
+      ],
+      "src": "body/ash-flesh-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "body-ash-flesh-rare",
+      "name": "Ash Flesh (rare)",
+      "category": "body",
+      "file": "body/ash-flesh-rare.png",
+      "displayOrder": 7,
+      "group": "ash-flesh",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/ash-flesh-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-ash-flesh",
+      "name": "Ash Flesh",
+      "category": "body",
+      "file": "body/ash-flesh.png",
+      "displayOrder": 8,
+      "group": "ash-flesh",
+      "variant": "common",
+      "scale": 3,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/ash-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-bone-flesh-epic",
+      "name": "Bone Flesh (epic)",
+      "category": "body",
+      "file": "body/bone-flesh-epic.png",
+      "displayOrder": 9,
+      "group": "bone-flesh",
+      "variant": "epic",
+      "scale": 1.5,
+      "tags": [
+        "epic",
+        "needs-scale"
+      ],
+      "src": "body/bone-flesh-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-bone-flesh-rare",
+      "name": "Bone Flesh (rare)",
+      "category": "body",
+      "file": "body/bone-flesh-rare.png",
+      "displayOrder": 10,
+      "group": "bone-flesh",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/bone-flesh-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-bone-flesh",
+      "name": "Bone Flesh",
+      "category": "body",
+      "file": "body/bone-flesh.png",
+      "displayOrder": 11,
+      "group": "bone-flesh",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/bone-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-infernal-flesh-epic",
+      "name": "Infernal Flesh (epic)",
+      "category": "body",
+      "file": "body/infernal-flesh-epic.png",
+      "displayOrder": 12,
+      "group": "infernal-flesh",
+      "variant": "epic",
+      "scale": 1.5,
+      "tags": [
+        "epic",
+        "needs-scale"
+      ],
+      "src": "body/infernal-flesh-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-infernal-flesh-legendary",
+      "name": "Infernal Flesh (legendary)",
+      "category": "body",
+      "file": "body/infernal-flesh-legendary.png",
+      "displayOrder": 13,
+      "group": "infernal-flesh",
+      "variant": "legendary",
+      "scale": 1.5,
+      "tags": [
+        "legendary",
+        "needs-scale"
+      ],
+      "src": "body/infernal-flesh-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "body-infernal-flesh-rare",
+      "name": "Infernal Flesh (rare)",
+      "category": "body",
+      "file": "body/infernal-flesh-rare.png",
+      "displayOrder": 14,
+      "group": "infernal-flesh",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/infernal-flesh-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-infernal-flesh",
+      "name": "Infernal Flesh",
+      "category": "body",
+      "file": "body/infernal-flesh.png",
+      "displayOrder": 15,
+      "group": "infernal-flesh",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/infernal-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-obsidian-flesh-epic",
+      "name": "Obsidian Flesh (epic)",
+      "category": "body",
+      "file": "body/obsidian-flesh-epic.png",
+      "displayOrder": 16,
+      "group": "obsidian-flesh",
+      "variant": "epic",
+      "scale": 1.5,
+      "tags": [
+        "epic",
+        "needs-scale"
+      ],
+      "src": "body/obsidian-flesh-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-obsidian-flesh-rare",
+      "name": "Obsidian Flesh (rare)",
+      "category": "body",
+      "file": "body/obsidian-flesh-rare.png",
+      "displayOrder": 17,
+      "group": "obsidian-flesh",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/obsidian-flesh-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-obsidian-flesh",
+      "name": "Obsidian Flesh",
+      "category": "body",
+      "file": "body/obsidian-flesh.png",
+      "displayOrder": 18,
+      "group": "obsidian-flesh",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/obsidian-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-pale-fallen-epic",
+      "name": "Pale Fallen (epic)",
+      "category": "body",
+      "file": "body/pale-fallen-epic.png",
+      "displayOrder": 19,
+      "group": "pale-fallen",
+      "variant": "epic",
+      "scale": 1.5,
+      "tags": [
+        "epic",
+        "needs-scale"
+      ],
+      "src": "body/pale-fallen-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "body-pale-fallen-rare",
+      "name": "Pale Fallen (rare)",
+      "category": "body",
+      "file": "body/pale-fallen-rare.png",
+      "displayOrder": 20,
+      "group": "pale-fallen",
+      "variant": "rare",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "body/pale-fallen-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "body-pale-flesh",
+      "name": "Pale Flesh",
+      "category": "body",
+      "file": "body/pale-flesh.png",
+      "displayOrder": 21,
+      "group": "pale-flesh",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "needs-scale",
+        "common"
+      ],
+      "src": "body/pale-flesh.png",
+      "tier": "common"
+    },
+    {
+      "id": "body-primordial-i",
+      "name": "Primordial I",
+      "category": "body",
+      "file": "body/primordial-i.png",
+      "displayOrder": 22,
+      "group": "primordial",
+      "variant": "i",
+      "src": "body/primordial-i.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "body-primordial-ii-cataclysm",
+      "name": "Primordial II Cataclysm",
+      "category": "body",
+      "file": "body/primordial-ii-cataclysm.png",
+      "displayOrder": 23,
+      "group": "primordial",
+      "variant": "ii cataclysm",
+      "src": "body/primordial-ii-cataclysm.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "body-primordial-iii-ruin",
+      "name": "Primordial III Ruin",
+      "category": "body",
+      "file": "body/primordial-iii-ruin.png",
+      "displayOrder": 24,
+      "group": "primordial",
+      "variant": "iii ruin",
+      "src": "body/primordial-iii-ruin.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "body-primordial-iv-void",
+      "name": "Primordial IV Void",
+      "category": "body",
+      "file": "body/primordial-iv-void.png",
+      "displayOrder": 25,
+      "group": "primordial",
+      "variant": "iv void",
+      "src": "body/primordial-iv-void.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "body-primordial-v-fallen",
+      "name": "Primordial V Fallen",
+      "category": "body",
+      "file": "body/primordial-v-fallen.png",
+      "displayOrder": 26,
+      "group": "primordial",
+      "variant": "v fallen",
+      "src": "body/primordial-v-fallen.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "body-primordial-vi-the-rot",
+      "name": "Primordial VI The Rot",
+      "category": "body",
+      "file": "body/primordial-vi-the-rot.png",
+      "displayOrder": 27,
+      "group": "primordial",
+      "variant": "vi the rot",
+      "src": "body/primordial-vi-the-rot.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "clothing-abyss-armor-legendary",
+      "name": "Abyss Armor (legendary)",
+      "category": "clothing",
+      "file": "cloth/abyss-armor-legendary.png",
+      "displayOrder": 1,
+      "group": "abyss-armor",
+      "variant": "legendary",
+      "tags": [
+        "legendary"
+      ],
+      "src": "cloth/abyss-armor-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "clothing-abyss-cloth-common",
+      "name": "Abyss Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/abyss-cloth-common.png",
+      "displayOrder": 2,
+      "group": "cloth",
+      "variant": "abyss",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/abyss-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-abyss-sovereign-cloak-legendary",
+      "name": "Abyss Sovereign Cloak (legendary)",
+      "category": "clothing",
+      "file": "cloth/abyss-sovereign-cloak-legendary.png",
+      "displayOrder": 3,
+      "group": "abyss-sovereign-cloak",
+      "variant": "legendary",
+      "tags": [
+        "legendary"
+      ],
+      "src": "cloth/abyss-sovereign-cloak-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "clothing-ash-cloth-common",
+      "name": "Ash Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/ash-cloth-common.png",
+      "displayOrder": 4,
+      "group": "cloth",
+      "variant": "ash",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/ash-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-ashen-cloak-common",
+      "name": "Ashen Cloak (common)",
+      "category": "clothing",
+      "file": "cloth/ashen-cloak-common.png",
+      "displayOrder": 5,
+      "group": "ashen-cloak",
+      "variant": "common",
+      "tags": [
+        "common"
+      ],
+      "src": "cloth/ashen-cloak-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-basic-armor-rare",
+      "name": "Basic Armor (rare)",
+      "category": "clothing",
+      "file": "cloth/basic-armor-rare.png",
+      "displayOrder": 6,
+      "group": "basic-armor",
+      "variant": "rare",
+      "tags": [
+        "rare"
+      ],
+      "src": "cloth/basic-armor-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "clothing-basic-chestplate-rare",
+      "name": "Basic Chestplate (rare)",
+      "category": "clothing",
+      "file": "cloth/basic-chestplate-rare.png",
+      "displayOrder": 7,
+      "group": "basic-chestplate",
+      "variant": "rare",
+      "tags": [
+        "rare"
+      ],
+      "src": "cloth/basic-chestplate-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "clothing-bone-cloth-common",
+      "name": "Bone Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/bone-cloth-common.png",
+      "displayOrder": 8,
+      "group": "cloth",
+      "variant": "bone",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/bone-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-bone-ritual-cloak-epic",
+      "name": "Bone Ritual Cloak (epic)",
+      "category": "clothing",
+      "file": "cloth/bone-ritual-cloak-epic.png",
+      "displayOrder": 9,
+      "group": "bone-ritual-cloak",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "cloth/bone-ritual-cloak-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "clothing-cloak",
+      "name": "Cloak",
+      "category": "clothing",
+      "file": "cloth/cloak.png",
+      "displayOrder": 10,
+      "group": "cloak",
+      "src": "cloth/cloak.png"
+    },
+    {
+      "id": "clothing-defence-ritual-cloak-rare",
+      "name": "Defence Ritual Cloak (rare)",
+      "category": "clothing",
+      "file": "cloth/defence-ritual-cloak-rare.png",
+      "displayOrder": 11,
+      "group": "defence-ritual-cloak",
+      "variant": "rare",
+      "tags": [
+        "rare"
+      ],
+      "src": "cloth/defence-ritual-cloak-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "clothing-ember-cloth-common",
+      "name": "Ember Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/ember-cloth-common.png",
+      "displayOrder": 12,
+      "group": "cloth",
+      "variant": "ember",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/ember-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-infernal-monarch-robes-legendary",
+      "name": "Infernal Monarch Robes (legendary)",
+      "category": "clothing",
+      "file": "cloth/infernal-monarch-robes-legendary.png",
+      "displayOrder": 13,
+      "group": "infernal-monarch-robes",
+      "variant": "legendary",
+      "tags": [
+        "legendary"
+      ],
+      "src": "cloth/infernal-monarch-robes-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "clothing-infernal-cloth-common",
+      "name": "Infernal Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/infernal-cloth-common.png",
+      "displayOrder": 14,
+      "group": "cloth",
+      "variant": "infernal",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/infernal-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-infernal-rune-chestplate-legendary",
+      "name": "Infernal Rune Chestplate (legendary)",
+      "category": "clothing",
+      "file": "cloth/infernal-rune-chestplate-legendary.png",
+      "displayOrder": 15,
+      "group": "infernal-rune-chestplate",
+      "variant": "legendary",
+      "tags": [
+        "legendary"
+      ],
+      "src": "cloth/infernal-rune-chestplate-legendary.png",
+      "tier": "legendary"
+    },
+    {
+      "id": "clothing-moss-cloth-common",
+      "name": "Moss Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/moss-cloth-common.png",
+      "displayOrder": 16,
+      "group": "cloth",
+      "variant": "moss",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/moss-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-reinforced-ritual-cloak-rare",
+      "name": "Reinforced Ritual Cloak (rare)",
+      "category": "clothing",
+      "file": "cloth/reinforced-ritual-cloak-rare.png",
+      "displayOrder": 17,
+      "group": "reinforced-ritual-cloak",
+      "variant": "rare",
+      "tags": [
+        "rare"
+      ],
+      "src": "cloth/reinforced-ritual-cloak-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "clothing-shadow-ritual-cloak-epic",
+      "name": "Shadow Ritual Cloak (epic)",
+      "category": "clothing",
+      "file": "cloth/shadow-ritual-cloak-epic.png",
+      "displayOrder": 18,
+      "group": "shadow-ritual-cloak",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "cloth/shadow-ritual-cloak-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "clothing-void-cloth-common",
+      "name": "Void Cloth (common)",
+      "category": "clothing",
+      "file": "cloth/void-cloth-common.png",
+      "displayOrder": 19,
+      "group": "cloth",
+      "variant": "void",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "cloth/void-cloth-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-worn-abyss-cloak-common",
+      "name": "Worn Abyss Cloak (common)",
+      "category": "clothing",
+      "file": "cloth/worn-abyss-cloak-common.png",
+      "displayOrder": 20,
+      "group": "worn-abyss-cloak",
+      "variant": "common",
+      "tags": [
+        "common"
+      ],
+      "src": "cloth/worn-abyss-cloak-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "clothing-worn-armor-epic",
+      "name": "Worn Armor (epic)",
+      "category": "clothing",
+      "file": "cloth/worn-armor-epic.png",
+      "displayOrder": 21,
+      "group": "worn-armor",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "cloth/worn-armor-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "clothing-worn-chestplate-epic",
+      "name": "Worn Chestplate (epic)",
+      "category": "clothing",
+      "file": "cloth/worn-chestplate-epic.png",
+      "displayOrder": 22,
+      "group": "worn-chestplate",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "cloth/worn-chestplate-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "clothing-worn-rune-chestplate-epic",
+      "name": "Worn Rune Chestplate (epic)",
+      "category": "clothing",
+      "file": "cloth/worn-rune-chestplate-epic.png",
+      "displayOrder": 23,
+      "group": "worn-rune-chestplate",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "cloth/worn-rune-chestplate-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "eyes-abyss-flame-eyes",
+      "name": "Abyss Flame Eyes",
+      "category": "eyes",
+      "file": "eye/abyss-flame-eyes.png",
+      "displayOrder": 1,
+      "group": "abyss-flame",
+      "src": "eye/abyss-flame-eyes.png"
+    },
+    {
+      "id": "eyes-amber-glow-rare",
+      "name": "Amber Glow (rare)",
+      "category": "eyes",
+      "file": "eye/amber-glow-rare.png",
+      "displayOrder": 2,
+      "group": "glow",
+      "variant": "amber",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "eye/amber-glow-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "eyes-ash-grey-common",
+      "name": "Ash Grey (common) Eyes",
+      "category": "eyes",
+      "file": "eye/ash-grey-common.png",
+      "displayOrder": 3,
+      "group": "ash-grey",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "eye/ash-grey-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "eyes-celestial-eyes",
+      "name": "Celestial Eyes",
+      "category": "eyes",
+      "file": "eye/celestial-eyes.png",
+      "displayOrder": 4,
+      "group": "celestial",
+      "src": "eye/celestial-eyes.png"
+    },
+    {
+      "id": "eyes-clouded-white-common",
+      "name": "Clouded White (common) Eyes",
+      "category": "eyes",
+      "file": "eye/clouded-white-common.png",
+      "displayOrder": 5,
+      "group": "clouded-white",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "eye/clouded-white-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "eyes-crimson-glow-rare",
+      "name": "Crimson Glow (rare)",
+      "category": "eyes",
+      "file": "eye/crimson-glow-rare.png",
+      "displayOrder": 6,
+      "group": "glow",
+      "variant": "crimson",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "eye/crimson-glow-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "eyes-dull-black-common",
+      "name": "Dull Black (common)",
+      "category": "eyes",
+      "file": "eye/dull-black-common.png",
+      "displayOrder": 7,
+      "group": "dull",
+      "variant": "black",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "eye/dull-black-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "eyes-dull-crimson-common",
+      "name": "Dull Crimson (common)",
+      "category": "eyes",
+      "file": "eye/dull-crimson-common.png",
+      "displayOrder": 8,
+      "group": "dull",
+      "variant": "crimson",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "eye/dull-crimson-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "eyes-ember-eye-epic",
+      "name": "Ember Eye (epic)",
+      "category": "eyes",
+      "file": "eye/ember-eye-epic.png",
+      "displayOrder": 10,
+      "group": "ember",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "eye/ember-eye-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "eyes-golden-eyes",
+      "name": "Golden Eyes",
+      "category": "eyes",
+      "file": "eye/golden-eyes.png",
+      "displayOrder": 11,
+      "group": "golden",
+      "src": "eye/golden-eyes.png"
+    },
+    {
+      "id": "eyes-primordial-04",
+      "name": "Primordial 04",
+      "category": "eyes",
+      "file": "eye/primordial-04.png",
+      "displayOrder": 12,
+      "group": "primordial",
+      "variant": "04",
+      "src": "eye/primordial-04.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "eyes-primordial-05",
+      "name": "Primordial 05",
+      "category": "eyes",
+      "file": "eye/primordial-05.png",
+      "displayOrder": 13,
+      "group": "primordial",
+      "variant": "05",
+      "src": "eye/primordial-05.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "eyes-primordial-06",
+      "name": "Primordial 06",
+      "category": "eyes",
+      "file": "eye/primordial-06.png",
+      "displayOrder": 14,
+      "group": "primordial",
+      "variant": "06",
+      "src": "eye/primordial-06.png",
+      "tier": "primordial",
+      "tags": [
+        "primordial"
+      ]
+    },
+    {
+      "id": "eyes-purple-abyss-common",
+      "name": "Purple Abyss (common) Eyes",
+      "category": "eyes",
+      "file": "eye/purple-abyss-common.png",
+      "displayOrder": 15,
+      "group": "purple-abyss",
+      "variant": "common",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "eye/purple-abyss-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "eyes-purple-glow-rare",
+      "name": "Purple Glow (rare)",
+      "category": "eyes",
+      "file": "eye/purple-glow-rare.png",
+      "displayOrder": 16,
+      "group": "glow",
+      "variant": "purple",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "eye/purple-glow-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "eyes-runic-eyes-epic",
+      "name": "Runic (epic) Eyes",
+      "category": "eyes",
+      "file": "eye/runic-eyes-epic.png",
+      "displayOrder": 17,
+      "group": "runic",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "eye/runic-eyes-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "eyes-split-iris-epic",
+      "name": "Split Iris (epic)",
+      "category": "eyes",
+      "file": "eye/split-iris-epic.png",
+      "displayOrder": 18,
+      "group": "split-iris",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "eye/split-iris-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "eyes-void-eyes-epic",
+      "name": "Void (epic) Eyes",
+      "category": "eyes",
+      "file": "eye/void-eyes-epic.png",
+      "displayOrder": 19,
+      "group": "void",
+      "variant": "epic",
+      "tags": [
+        "epic"
+      ],
+      "src": "eye/void-eyes-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "eyes-white-glow-rare",
+      "name": "White Glow (rare)",
+      "category": "eyes",
+      "file": "eye/white-glow-rare.png",
+      "displayOrder": 20,
+      "group": "glow",
+      "variant": "white",
+      "scale": 1.5,
+      "tags": [
+        "rare",
+        "needs-scale"
+      ],
+      "src": "eye/white-glow-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-abyss-ram-horn",
+      "name": "Abyss Ram Horn",
+      "category": "horns",
+      "file": "horns/abyss-ram-horn.png",
+      "displayOrder": 1,
+      "group": "ram",
+      "variant": "abyss",
+      "src": "horns/abyss-ram-horn.png"
+    },
+    {
+      "id": "horns-broken-obsidian-common",
+      "name": "Broken Obsidian (common)",
+      "category": "horns",
+      "file": "horns/broken-obsidian-common.png",
+      "displayOrder": 2,
+      "group": "broken",
+      "variant": "obsidian",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/broken-obsidian-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-l-c-abyss",
+      "name": "Large Curved Abyss",
+      "category": "horns",
+      "file": "horns/l-c-abyss.png",
+      "displayOrder": 3,
+      "group": "large-curved",
+      "variant": "abyss",
+      "src": "horns/l-c-abyss.png"
+    },
+    {
+      "id": "horns-l-c-bone",
+      "name": "Large Curved Bone",
+      "category": "horns",
+      "file": "horns/l-c-bone.png",
+      "displayOrder": 4,
+      "group": "large-curved",
+      "variant": "bone",
+      "src": "horns/l-c-bone.png"
+    },
+    {
+      "id": "horns-l-c-obsidian",
+      "name": "Large Curved Obsidian",
+      "category": "horns",
+      "file": "horns/l-c-obsidian.png",
+      "displayOrder": 5,
+      "group": "large-curved",
+      "variant": "obsidian",
+      "src": "horns/l-c-obsidian.png"
+    },
+    {
+      "id": "horns-m-c-bone-rare",
+      "name": "Medium Curved Bone (rare)",
+      "category": "horns",
+      "file": "horns/m-c-bone-rare.png",
+      "displayOrder": 6,
+      "group": "medium-curved",
+      "variant": "bone",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/m-c-bone-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-m-c-crimson-rare",
+      "name": "Medium Curved Crimson (rare)",
+      "category": "horns",
+      "file": "horns/m-c-crimson-rare.png",
+      "displayOrder": 7,
+      "group": "medium-curved",
+      "variant": "crimson",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/m-c-crimson-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-m-c-obsidian-rare",
+      "name": "Medium Curved Obsidian (rare)",
+      "category": "horns",
+      "file": "horns/m-c-obsidian-rare.png",
+      "displayOrder": 8,
+      "group": "medium-curved",
+      "variant": "obsidian",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/m-c-obsidian-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-m-p-ash-rare",
+      "name": "Medium Pointed Ash (rare)",
+      "category": "horns",
+      "file": "horns/m-p-ash-rare.png",
+      "displayOrder": 9,
+      "group": "medium-pointed",
+      "variant": "ash",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/m-p-ash-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-m-p-obsidian-rare",
+      "name": "Medium Pointed Obsidian (rare)",
+      "category": "horns",
+      "file": "horns/m-p-obsidian-rare.png",
+      "displayOrder": 10,
+      "group": "medium-pointed",
+      "variant": "obsidian",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/m-p-obsidian-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-obsidian-ram-horn",
+      "name": "Obsidian Ram Horn",
+      "category": "horns",
+      "file": "horns/obsidian-ram-horn.png",
+      "displayOrder": 11,
+      "group": "ram",
+      "variant": "obsidian",
+      "src": "horns/obsidian-ram-horn.png"
+    },
+    {
+      "id": "horns-s-c-ash-common",
+      "name": "Small Curved Ash (common)",
+      "category": "horns",
+      "file": "horns/s-c-ash-common.png",
+      "displayOrder": 12,
+      "group": "small-curved",
+      "variant": "ash",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-c-ash-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-c-bone-common",
+      "name": "Small Curved Bone (common)",
+      "category": "horns",
+      "file": "horns/s-c-bone-common.png",
+      "displayOrder": 13,
+      "group": "small-curved",
+      "variant": "bone",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-c-bone-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-c-crimson-common",
+      "name": "Small Curved Crimson (common)",
+      "category": "horns",
+      "file": "horns/s-c-crimson-common.png",
+      "displayOrder": 14,
+      "group": "small-curved",
+      "variant": "crimson",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-c-crimson-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-p-crimson-common",
+      "name": "Small Pointed Crimson (common)",
+      "category": "horns",
+      "file": "horns/s-p-crimson-common.png",
+      "displayOrder": 15,
+      "group": "small-pointed",
+      "variant": "crimson",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-p-crimson-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-p-obsidian-common",
+      "name": "Small Pointed Obsidian (common)",
+      "category": "horns",
+      "file": "horns/s-p-obsidian-common.png",
+      "displayOrder": 16,
+      "group": "small-pointed",
+      "variant": "obsidian",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-p-obsidian-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-s-ash-common",
+      "name": "Small Straight Ash (common)",
+      "category": "horns",
+      "file": "horns/s-s-ash-common.png",
+      "displayOrder": 17,
+      "group": "small-straight",
+      "variant": "ash",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-s-ash-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-s-bone-common",
+      "name": "Small Straight Bone (common)",
+      "category": "horns",
+      "file": "horns/s-s-bone-common.png",
+      "displayOrder": 18,
+      "group": "small-straight",
+      "variant": "bone",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-s-bone-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-s-s-obsidian-common",
+      "name": "Small Straight Obsidian (common)",
+      "category": "horns",
+      "file": "horns/s-s-obsidian-common.png",
+      "displayOrder": 19,
+      "group": "small-straight",
+      "variant": "obsidian",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/s-s-obsidian-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-stub-ash-common",
+      "name": "Stub Ash (common)",
+      "category": "horns",
+      "file": "horns/stub-ash-common.png",
+      "displayOrder": 20,
+      "group": "stub",
+      "variant": "ash",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/stub-ash-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-stub-bone-common",
+      "name": "Stub Bone (common)",
+      "category": "horns",
+      "file": "horns/stub-bone-common.png",
+      "displayOrder": 21,
+      "group": "stub",
+      "variant": "bone",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/stub-bone-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-stub-obsidian-common",
+      "name": "Stub Obsidian (common)",
+      "category": "horns",
+      "file": "horns/stub-obsidian-common.png",
+      "displayOrder": 22,
+      "group": "stub",
+      "variant": "obsidian",
+      "scale": 1.5,
+      "tags": [
+        "common",
+        "needs-scale"
+      ],
+      "src": "horns/stub-obsidian-common.png",
+      "tier": "common"
+    },
+    {
+      "id": "horns-twisted-horn-bone-rare",
+      "name": "Twisted Bone (rare)",
+      "category": "horns",
+      "file": "horns/twisted-horn-bone-rare.png",
+      "displayOrder": 23,
+      "group": "twisted",
+      "variant": "bone",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/twisted-horn-bone-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-twisted-horn-corruption-epic",
+      "name": "Twisted Corruption (epic)",
+      "category": "horns",
+      "file": "horns/twisted-horn-corruption-epic.png",
+      "displayOrder": 24,
+      "group": "twisted",
+      "variant": "corruption",
+      "tags": [
+        "epic"
+      ],
+      "src": "horns/twisted-horn-corruption-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "horns-twisted-horn-crimson-rare",
+      "name": "Twisted Crimson (rare)",
+      "category": "horns",
+      "file": "horns/twisted-horn-crimson-rare.png",
+      "displayOrder": 25,
+      "group": "twisted",
+      "variant": "crimson",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/twisted-horn-crimson-rare.png",
+      "tier": "rare"
+    },
+    {
+      "id": "horns-twisted-horn-epic",
+      "name": "Twisted Horn Twisted Horn (epic)",
+      "category": "horns",
+      "file": "horns/twisted-horn-epic.png",
+      "displayOrder": 26,
+      "group": "twisted-horn",
+      "variant": "twisted horn",
+      "tags": [
+        "epic"
+      ],
+      "src": "horns/twisted-horn-epic.png",
+      "tier": "epic"
+    },
+    {
+      "id": "horns-twisted-horn-obsidian-rare",
+      "name": "Twisted Obsidian (rare)",
+      "category": "horns",
+      "file": "horns/twisted-horn-obsidian-rare.png",
+      "displayOrder": 27,
+      "group": "twisted",
+      "variant": "obsidian",
+      "tags": [
+        "rare"
+      ],
+      "src": "horns/twisted-horn-obsidian-rare.png",
+      "tier": "rare"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg-transparent",
+      "name": "Transparent",
+      "kind": "transparent"
+    },
+    {
+      "id": "bg-abyss-cathedral-legendary",
+      "name": "Abyss Cathedral (legendary)",
+      "kind": "image",
+      "value": "background/abyss-cathedral-legendary.png",
+      "src": "background/abyss-cathedral-legendary.png",
+      "tier": "legendary",
+      "tags": [
+        "legendary"
+      ]
+    },
+    {
+      "id": "bg-abyss-common",
+      "name": "Abyss (common)",
+      "kind": "image",
+      "value": "background/abyss-common.png",
+      "src": "background/abyss-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-abyss-epic",
+      "name": "Abyss (epic)",
+      "kind": "image",
+      "value": "background/abyss-epic.png",
+      "src": "background/abyss-epic.png",
+      "tier": "epic",
+      "tags": [
+        "epic"
+      ]
+    },
+    {
+      "id": "bg-abyss-rare",
+      "name": "Abyss (rare)",
+      "kind": "image",
+      "value": "background/abyss-rare.png",
+      "src": "background/abyss-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "bg-ash-common",
+      "name": "Ash (common)",
+      "kind": "image",
+      "value": "background/ash-common.png",
+      "src": "background/ash-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-ash-rare",
+      "name": "Ash (rare)",
+      "kind": "image",
+      "value": "background/ash-rare.png",
+      "src": "background/ash-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "bg-bone-dust-common",
+      "name": "Bone Dust (common)",
+      "kind": "image",
+      "value": "background/bone-dust-common.png",
+      "src": "background/bone-dust-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-bone-rare",
+      "name": "Bone (rare)",
+      "kind": "image",
+      "value": "background/bone-rare.png",
+      "src": "background/bone-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "bg-corruption-common",
+      "name": "Corruption (common)",
+      "kind": "image",
+      "value": "background/corruption-common.png",
+      "src": "background/corruption-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-corruption-epic",
+      "name": "Corruption (epic)",
+      "kind": "image",
+      "value": "background/corruption-epic.png",
+      "src": "background/corruption-epic.png",
+      "tier": "epic",
+      "tags": [
+        "epic"
+      ]
+    },
+    {
+      "id": "bg-demon-citadel-legendary",
+      "name": "Demon Citadel (legendary)",
+      "kind": "image",
+      "value": "background/demon-citadel-legendary.png",
+      "src": "background/demon-citadel-legendary.png",
+      "tier": "legendary",
+      "tags": [
+        "legendary"
+      ]
+    },
+    {
+      "id": "bg-ember-rare",
+      "name": "Ember (rare)",
+      "kind": "image",
+      "value": "background/ember-rare.png",
+      "src": "background/ember-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "bg-ember-common",
+      "name": "Ember (common)",
+      "kind": "image",
+      "value": "background/ember-common.png",
+      "src": "background/ember-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-fallen-blue-common",
+      "name": "Fallen Blue (common)",
+      "kind": "image",
+      "value": "background/fallen-blue-common.png",
+      "src": "background/fallen-blue-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-infernal-common",
+      "name": "Infernal (common)",
+      "kind": "image",
+      "value": "background/infernal-common.png",
+      "src": "background/infernal-common.png",
+      "tier": "common",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "bg-infernal-epic",
+      "name": "Infernal (epic)",
+      "kind": "image",
+      "value": "background/infernal-epic.png",
+      "src": "background/infernal-epic.png",
+      "tier": "epic",
+      "tags": [
+        "epic"
+      ]
+    },
+    {
+      "id": "bg-infernal-rare",
+      "name": "Infernal (rare)",
+      "kind": "image",
+      "value": "background/infernal-rare.png",
+      "src": "background/infernal-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "bg-infernal-throne-room-legendary",
+      "name": "Infernal Throne Room (legendary)",
+      "kind": "image",
+      "value": "background/infernal-throne-room-legendary.png",
+      "src": "background/infernal-throne-room-legendary.png",
+      "tier": "legendary",
+      "tags": [
+        "legendary"
+      ]
+    },
+    {
+      "id": "bg-rune-chamber-epic",
+      "name": "Rune Chamber (epic)",
+      "kind": "image",
+      "value": "background/rune-chamber-epic.png",
+      "src": "background/rune-chamber-epic.png",
+      "tier": "epic",
+      "tags": [
+        "epic"
+      ]
+    },
+    {
+      "id": "bg-shadow-chamber-epic",
+      "name": "Shadow Chamber (epic)",
+      "kind": "image",
+      "value": "background/shadow-chamber-epic.png",
+      "src": "background/shadow-chamber-epic.png",
+      "tier": "epic",
+      "tags": [
+        "epic"
+      ]
+    },
+    {
+      "id": "bg-void-rare",
+      "name": "Void (rare)",
+      "kind": "image",
+      "value": "background/void-rare.png",
+      "src": "background/void-rare.png",
+      "tier": "rare",
+      "tags": [
+        "rare"
+      ]
+    }
+  ]
+}
