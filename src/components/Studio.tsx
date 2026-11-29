@@ -1,17 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { categories } from "@/lib/manifest";
-import { resolveBackground, UPLOAD_BACKGROUND_ID } from "@/lib/backgrounds";
 import { resolveRenderStack } from "@/lib/layers";
 import { assetById, assetsInCategory, groupKey, groupsOf } from "@/lib/manifest";
+import {
+  BACKGROUND_CATEGORY_ID,
+  backgroundOptions,
+  resolveBackground,
+  studioCategoryIds,
+  UPLOAD_BACKGROUND_ID,
+} from "@/lib/backgrounds";
 import { loadPreview } from "@/lib/draw";
 import { compositePngBlob } from "@/lib/draw";
-import { displayName } from "@/lib/format";
 import { exportFilename } from "@/lib/export";
-import { initialStudioState, selectionReducer, type ExportSize, type StudioAction, type StudioState } from "@/lib/selection";
+import { initialStudioState, selectionReducer, type StudioAction, type StudioState } from "@/lib/selection";
 import { decodeConfig, encodeConfig } from "@/lib/url";
-import { BackgroundPicker } from "@/components/BackgroundPicker";
+import { BackgroundPanel } from "@/components/BackgroundPanel";
 import { CategoryChips, CategoryRail } from "@/components/CategoryRail";
 import { DownloadButton } from "@/components/DownloadButton";
 import { Icon } from "@/components/Icon";
@@ -34,7 +38,7 @@ function useStudio() {
       if (decoded) next = decoded;
     }
     const active = params.get("active");
-    if (active && categories.some((category) => category.id === active)) {
+    if (active && studioCategoryIds().includes(active)) {
       next = { ...next, activeId: active };
     }
     // Static HTML is the default character. ?c= is external state, applied after mount so hydration matches.
@@ -71,32 +75,42 @@ export function Studio() {
   );
 
   useEffect(() => {
-    for (const category of categories) {
-      const groups = groupsOf(category.id);
+    const scenes = backgroundOptions().filter((option) => option.kind === "image" && option.value);
+    const sceneIndex = scenes.findIndex((option) => option.id === state.backgroundId);
+    if (sceneIndex >= 0) {
+      for (const dir of [-1, 1] as const) {
+        const neighbour = scenes[(sceneIndex + dir + scenes.length) % scenes.length];
+        if (neighbour.value) void loadPreview(neighbour.value).catch(() => undefined);
+      }
+    }
+    for (const categoryId of studioCategoryIds()) {
+      if (categoryId === BACKGROUND_CATEGORY_ID) continue;
+      const groups = groupsOf(categoryId);
       if (groups.length === 0) continue;
-      const current = assetById(state.pick[category.id]);
+      const current = assetById(state.pick[categoryId]);
       const key = current ? groupKey(current) : null;
       const index = Math.max(0, groups.indexOf(key));
       for (const dir of [-1, 1] as const) {
         const neighbour = groups[(index + dir + groups.length) % groups.length];
         if (!neighbour) continue;
-        const asset = assetsInCategory(category.id).find((item) => groupKey(item) === neighbour);
+        const asset = assetsInCategory(categoryId).find((item) => groupKey(item) === neighbour);
         if (asset) void loadPreview(asset.file).catch(() => undefined);
       }
     }
-  }, [state.pick]);
+  }, [state.pick, state.backgroundId]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      const index = categories.findIndex((category) => category.id === state.activeId);
+      const ids = studioCategoryIds();
+      const index = ids.indexOf(state.activeId);
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         dispatch({ type: "cycle", categoryId: state.activeId, dir: event.key === "ArrowLeft" ? -1 : 1 });
         event.preventDefault();
       } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-        const next = categories[(index + (event.key === "ArrowUp" ? -1 : 1) + categories.length) % categories.length];
-        if (next) dispatch({ type: "active", categoryId: next.id });
+        const next = ids[(index + (event.key === "ArrowUp" ? -1 : 1) + ids.length) % ids.length];
+        if (next) dispatch({ type: "active", categoryId: next });
         event.preventDefault();
       }
     };
@@ -133,7 +147,6 @@ export function Studio() {
     setBusy(true);
     try {
       const blob = await compositePngBlob({
-        size: state.exportSize,
         layers: stack,
         background,
       });
@@ -154,7 +167,7 @@ export function Studio() {
       link.download = name;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`Saved ${name} · ${state.exportSize} × ${state.exportSize}`);
+      showToast(`Saved ${name}`);
     } catch (error) {
       console.error(error);
       showToast("Could not export the PNG");
@@ -162,15 +175,6 @@ export function Studio() {
       setBusy(false);
     }
   };
-
-  const toggleSize = () => {
-    const exportSize: ExportSize = state.exportSize === 2048 ? 1024 : 2048;
-    dispatch({ type: "size", exportSize });
-  };
-
-  const bgName = background.objectUrl
-    ? "your image"
-    : `${displayName(background.name).toLowerCase()}${background.tier ? ` · ${background.tier}` : ""}`;
 
   return (
     <div className="app">
@@ -210,37 +214,33 @@ export function Studio() {
         <CategoryRail
           activeId={state.activeId}
           pick={state.pick}
+          backgroundId={state.backgroundId}
           onActive={(categoryId) => dispatch({ type: "active", categoryId })}
           onCycle={(categoryId, dir) => dispatch({ type: "cycle", categoryId, dir })}
         />
         <section className="stage">
           <Preview layers={stack} background={background} />
-          <div className="stagemeta">
-            <BackgroundPicker
-              activeId={state.backgroundId}
-              uploadActive={state.backgroundId === UPLOAD_BACKGROUND_ID && Boolean(uploadUrl)}
-              onPick={(backgroundId) => dispatch({ type: "background", backgroundId })}
-              onUpload={onUpload}
-            />
-            <div className="sp" />
-            <span className="mono res">
-              PNG ·{" "}
-              <button type="button" className="szb" id="szb" title="Export size" onClick={toggleSize}>
-                {state.exportSize} × {state.exportSize}
-              </button>{" "}
-              · <span id="bgname">{bgName}</span>
-            </span>
-          </div>
         </section>
         <CategoryChips activeId={state.activeId} onActive={(categoryId) => dispatch({ type: "active", categoryId })} />
-        <TraitPanel
-          activeId={state.activeId}
-          pick={state.pick}
-          stack={stack}
-          onCycle={(categoryId, dir) => dispatch({ type: "cycle", categoryId, dir })}
-          onSet={(categoryId, assetId) => dispatch({ type: "set", categoryId, assetId })}
-          onReset={(categoryId) => dispatch({ type: "reset", categoryId })}
-        />
+        {state.activeId === BACKGROUND_CATEGORY_ID ? (
+          <BackgroundPanel
+            backgroundId={state.backgroundId}
+            uploadUrl={uploadUrl}
+            onCycle={(dir) => dispatch({ type: "cycle", categoryId: BACKGROUND_CATEGORY_ID, dir })}
+            onSet={(id) => dispatch({ type: "set", categoryId: BACKGROUND_CATEGORY_ID, assetId: id })}
+            onReset={() => dispatch({ type: "reset", categoryId: BACKGROUND_CATEGORY_ID })}
+            onUpload={onUpload}
+          />
+        ) : (
+          <TraitPanel
+            activeId={state.activeId}
+            pick={state.pick}
+            stack={stack}
+            onCycle={(categoryId, dir) => dispatch({ type: "cycle", categoryId, dir })}
+            onSet={(categoryId, assetId) => dispatch({ type: "set", categoryId, assetId })}
+            onReset={(categoryId) => dispatch({ type: "reset", categoryId })}
+          />
+        )}
       </div>
       <div className="mfoot">
         <button

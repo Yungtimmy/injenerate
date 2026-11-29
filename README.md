@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the dev server. Arrows cycle traits (optional categories include None). Reset one category or everything. The background strip is transparent, a solid colour, a manifest image, or an upload. Download Character writes `injenerate-<hash>.png` at 2048 or 1024. The URL `?c=` restores that character.
+Open the dev server. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Download Character writes `injenerate-<hash>.png` at 2048 × 2048. The URL `?c=` restores that character.
 
 Keyboard: ← → cycle the active category, ↑ ↓ change category.
 
@@ -30,7 +30,7 @@ npm run typecheck
 npm run build
 ```
 
-`npm test` covers the manifest schema, every `src` on disk, native width × scale = 3600, URL round-trip, layer order, and export dimensions (2048 and 1024), including a render check that a 2400px cloth covers the same box as a 3600px cloth.
+`npm test` covers the manifest schema, every `src` on disk, native width × scale = 3600, URL round-trip, layer order, and a 2048 export, including a render check that a 2400px cloth covers the same box as a 3600px cloth.
 
 The static build is `output: 'export'`. This repo does not configure Vercel and does not deploy.
 

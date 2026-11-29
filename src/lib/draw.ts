@@ -2,7 +2,7 @@ import { manifest, type Asset } from "@/lib/manifest";
 import { previewPublicPath, traitPublicPath } from "@/lib/paths";
 import { paintCharacter, type PaintBackground, type PaintContext } from "@/lib/render";
 import type { ResolvedBackground } from "@/lib/backgrounds";
-import type { ExportSize } from "@/lib/selection";
+import { EXPORT_PX } from "@/lib/export";
 
 const previewCache = new Map<string, Promise<HTMLImageElement>>();
 const fullCache = new Map<string, HTMLImageElement>();
@@ -112,18 +112,18 @@ export async function drawCharacter(
 }
 
 export async function compositePngBlob(options: {
-  size: ExportSize;
   layers: Asset[];
   background: ResolvedBackground;
 }): Promise<Blob> {
+  const size = EXPORT_PX;
   const canvas =
     typeof OffscreenCanvas !== "undefined"
-      ? new OffscreenCanvas(options.size, options.size)
-      : Object.assign(document.createElement("canvas"), { width: options.size, height: options.size });
+      ? new OffscreenCanvas(size, size)
+      : Object.assign(document.createElement("canvas"), { width: size, height: size });
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2d context unavailable");
   await drawCharacter(ctx, {
-    size: options.size,
+    size,
     layers: options.layers,
     background: options.background,
     withBackground: options.background.kind !== "transparent",

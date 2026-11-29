@@ -16,7 +16,7 @@ Native width × `asset.scale` (default 1) must equal 3600. A 2400px cloth and a 
 
 ## Backgrounds
 
-Manifest image backgrounds, transparent, five solid colours (ink, ash, bone, ember, night), and a user-uploaded image. Uploads stay in the browser session; a shared `?c=` link restores traits, known backgrounds, and the 2048/1024 export size.
+Background is the fifth rail category. Plain is None (transparent) plus upload. Scenes are the 21 Drive images. Arrows cycle None and the scenes; the default and reset are transparent. Export draws a selected scene first, full-frame, then the trait stack. Uploads stay in the browser session. A shared `?c=` link restores traits and the background. Download is always 2048 × 2048.
 
 ## Commands
 

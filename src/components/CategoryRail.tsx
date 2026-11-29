@@ -1,11 +1,17 @@
 "use client";
 
 import { assetById, categories, type Category } from "@/lib/manifest";
+import {
+  BACKGROUND_CATEGORY_ID,
+  backgroundById,
+  backgroundChoiceName,
+} from "@/lib/backgrounds";
 import { cap, displayName } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { Rarity } from "@/components/Rarity";
 
 const SECTION: Record<string, string> = {
+  background: "Traits",
   body: "Traits",
   clothing: "Traits",
   eyes: "Traits",
@@ -19,24 +25,36 @@ function selectionLabel(assetId: string | null): string {
   return asset.variant ? `${name} · ${cap(asset.variant)}` : name;
 }
 
+type RailEntry = { id: string; label: string };
+
+function railEntries(): RailEntry[] {
+  return [
+    ...categories.map((category) => ({ id: category.id, label: category.label })),
+    { id: BACKGROUND_CATEGORY_ID, label: "Background" },
+  ];
+}
+
 export function CategoryRail({
   activeId,
   pick,
+  backgroundId,
   onActive,
   onCycle,
 }: {
   activeId: string;
   pick: Record<string, string | null>;
+  backgroundId: string;
   onActive: (categoryId: string) => void;
   onCycle: (categoryId: string, dir: -1 | 1) => void;
 }) {
-  const rows = categories.flatMap((category, index) => {
+  const entries = railEntries();
+  const rows = entries.flatMap((category, index) => {
     const nextSection = SECTION[category.id] ?? "More";
-    const previousId = index > 0 ? categories[index - 1].id : "";
+    const previousId = index > 0 ? entries[index - 1].id : "";
     const previousSection = previousId ? (SECTION[previousId] ?? "More") : "";
     const showHeading = nextSection !== previousSection;
-    const asset = assetById(pick[category.id]);
-    const label = selectionLabel(pick[category.id]);
+    const asset = category.id === BACKGROUND_CATEGORY_ID ? backgroundById(backgroundId) : assetById(pick[category.id]);
+    const label = category.id === BACKGROUND_CATEGORY_ID ? backgroundChoiceName(backgroundId) : selectionLabel(pick[category.id]);
     const row = (
       <div
         key={category.id}
@@ -107,9 +125,13 @@ export function CategoryChips({
   activeId: string;
   onActive: (categoryId: string) => void;
 }) {
+  const entries: Category[] = [
+    ...categories,
+    { id: BACKGROUND_CATEGORY_ID, label: "Background", layer: 0, displayOrder: 0, required: false, allowNone: true },
+  ];
   return (
     <div className="chips" id="chips">
-      {categories.map((category: Category) => (
+      {entries.map((category: Category) => (
         <button
           type="button"
           key={category.id}

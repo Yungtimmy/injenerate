@@ -288,7 +288,7 @@ svg.i {
 
 .frame {
   position: relative;
-  width: min(100%, calc(100vh - 56px - 152px));
+  width: min(100%, calc(100vh - 56px - 96px));
   aspect-ratio: 1;
   max-width: 720px;
 }
@@ -345,57 +345,6 @@ canvas#view {
   border-width: 0 1.5px 1.5px 0;
 }
 
-.stagemeta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: min(100%, calc(100vh - 56px - 152px));
-  max-width: 720px;
-  min-width: 0;
-}
-
-.stagemeta .sp {
-  display: none;
-}
-
-.stagemeta .mono.res {
-  flex: none;
-  white-space: nowrap;
-}
-
-.bgpick {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-  overflow-x: auto;
-  scrollbar-width: none;
-  min-width: 0;
-  flex: 1 1 auto;
-  max-width: 100%;
-}
-
-.bgpick::-webkit-scrollbar {
-  display: none;
-}
-
-.bgpick .sw {
-  flex: none;
-  background-size: cover;
-  background-position: center;
-}
-
-.bgpick .div {
-  width: 1px;
-  height: 20px;
-  background: var(--line2);
-  flex: none;
-  margin: 0 2px;
-}
-
 .sw {
   width: 28px;
   height: 28px;
@@ -417,22 +366,14 @@ canvas#view {
   border: 1.5px solid var(--accent);
 }
 
-.sw.tr {
-  background-color: #2c2a26;
-  background-image: conic-gradient(#3b3833 25%, transparent 0 50%, #3b3833 0 75%, transparent 0);
-  background-size: 10px 10px;
-}
-
-.sw.up {
+.tile.tr,
+.pick .big.tr {
   display: grid;
   place-items: center;
   color: var(--t3);
-  background: var(--raised);
-}
-
-.sw.up svg {
-  width: 16px;
-  height: 16px;
+  background-color: #2c2a26;
+  background-image: conic-gradient(#3b3833 25%, transparent 0 50%, #3b3833 0 75%, transparent 0);
+  background-size: 12px 12px;
 }
 
 .panel {
@@ -614,19 +555,12 @@ canvas#view {
   }
   .stage {
     padding: 16px 16px 0;
-    gap: 12px;
+    gap: 0;
   }
   .frame {
     width: min(100%, 44vh);
   }
-  .stagemeta {
-    width: 100%;
-    justify-content: space-between;
-  }
   .crop {
-    display: none;
-  }
-  .stagemeta .mono.res {
     display: none;
   }
   .chips {
@@ -725,17 +659,6 @@ canvas#view {
   .toast {
     bottom: 88px;
   }
-}
-
-.szb {
-  font: inherit;
-  color: var(--t2);
-  border-bottom: 1px dashed var(--line2);
-  transition: color 0.15s var(--ease);
-}
-
-.szb:hover {
-  color: var(--t1);
 }
 
 .rr {
