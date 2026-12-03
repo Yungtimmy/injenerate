@@ -83,9 +83,8 @@ svg.i {
 
 .app {
   display: grid;
-  grid-template-rows: 56px 1fr;
-  height: 100vh;
-  min-height: 640px;
+  grid-template-rows: 56px auto;
+  height: auto;
 }
 
 .top {
@@ -510,15 +509,12 @@ canvas#view {
 
 @media (max-width: 760px) {
   .studio-page {
-    padding-bottom: 80px;
+    /* Clear the fixed Download bar; padding (not margin) so it actually extends scroll height. */
+    padding-bottom: 96px;
   }
-}
-
-@media (max-width: 760px) {
   .app {
     grid-template-rows: 52px auto;
     height: auto;
-    min-height: 100vh;
   }
   .top {
     padding: 0 8px 0 16px;
@@ -579,7 +575,7 @@ canvas#view {
   }
   .panel {
     border: 0;
-    padding: 8px 16px 112px;
+    padding: 8px 16px 0;
     gap: 16px;
   }
   .panel .ph2 h2 {

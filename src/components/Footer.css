@@ -77,12 +77,7 @@
 }
 
 .studio-page .site-footer {
-  /* Match landing main padding-bottom: air between the tool and the footer card. */
-  margin-top: clamp(36px, 6vw, 72px);
+  /* Sit just under the last control, not under a 100vh-tall shell. */
+  margin-top: clamp(48px, 6vw, 72px);
 }
 
-@media (max-width: 760px) {
-  .studio-page .site-footer {
-    margin-bottom: 96px;
-  }
-}
