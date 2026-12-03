@@ -77,7 +77,8 @@
 }
 
 .studio-page .site-footer {
-  margin-top: 16px;
+  /* Match landing main padding-bottom: air between the tool and the footer card. */
+  margin-top: clamp(36px, 6vw, 72px);
 }
 
 @media (max-width: 760px) {
