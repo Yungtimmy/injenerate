@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
 import { resolveRenderStack } from "@/lib/layers";
 import { assetById, assetsInCategory, groupKey, groupsOf } from "@/lib/manifest";
 import {
@@ -180,12 +180,7 @@ export function Studio() {
   return (
     <div className="app">
       <header className="top">
-        <Link href="/" className="mark" aria-label="INJENERATE home">
-          <i>
-            <b />
-          </i>
-          INJENERATE
-        </Link>
+        <Wordmark size="studio" />
         <div className="sp" />
         <button
           type="button"

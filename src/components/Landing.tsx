@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
 import "@/app/landing.css";
 
 /* Static export, already-optimized WebP in public/heads. */
@@ -36,9 +37,7 @@ export function Landing() {
         <span className="icon avatar" aria-label="Your profile">
           <img src="/heads/tebas-1.webp" alt="" />
         </span>
-        <Link className="mark" href="/" aria-label="INJENERATE home">
-          INJ<b>ENERATE</b>
-        </Link>
+        <Wordmark size="landing" />
         {/* v2 has a menu icon but no items; no dead links. */}
         <span className="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">

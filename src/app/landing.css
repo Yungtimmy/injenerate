@@ -65,28 +65,6 @@
   display: block;
 }
 
-.landing .mark {
-  justify-self: center;
-  font-weight: 700;
-  font-size: clamp(26px, 4.4vw, 52px);
-  letter-spacing: -0.035em;
-  line-height: 1;
-  color: var(--t1);
-  gap: 0;
-}
-
-.landing .mark b {
-  font-weight: 700;
-  color: var(--yolk);
-  border: 0;
-  width: auto;
-  height: auto;
-  transform: none;
-  border-radius: 0;
-  background: none;
-  display: inline;
-}
-
 .landing main {
   flex: 1;
   display: flex;

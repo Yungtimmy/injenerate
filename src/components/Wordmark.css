@@ -1,0 +1,32 @@
+/* Shared INJENERATE wordmark. Yolk is only used on ENERATE (and the landing CTA). */
+.wordmark {
+  --yolk: #e8b63a;
+  color: var(--t1);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.wordmark b {
+  font-weight: 700;
+  color: var(--yolk);
+}
+
+.wordmark-landing {
+  justify-self: center;
+  font-size: clamp(26px, 4.4vw, 52px);
+}
+
+.wordmark-studio {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  font-size: 20px;
+}
+
+@media (max-width: 760px) {
+  .wordmark-studio {
+    font-size: 18px;
+  }
+}
