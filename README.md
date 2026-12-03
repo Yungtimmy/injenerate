@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the dev server. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Download Character writes `injenerate-<hash>.png` at 2048 × 2048. The URL `?c=` restores that character.
+Open the dev server. `/` is the landing page; the builder is at `/studio`. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Download Character writes `injenerate-<hash>.png` at 2048 × 2048. The URL `?c=` restores that character.
 
 Keyboard: ← → cycle the active category, ↑ ↓ change category.
 
