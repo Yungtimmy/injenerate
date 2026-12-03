@@ -8,7 +8,10 @@ The design contract is [ARCHITECTURE.md](./ARCHITECTURE.md). The founder brief i
 - `public/traits/` — full-resolution PNGs. Used only when exporting at 2048
 - `public/preview/` — 1024 webp copies for the live preview and thumbnails. Regenerate with `npm run previews`
 - `src/lib/render.ts` — `layerDestination` and `paintCharacter`. Scale is not applied a second time
+- `src/app/page.tsx` — landing page (`/`) with the pfp heads slideshow
+- `src/app/studio/page.tsx` — the character studio at `/studio`
 - `src/components/Studio.tsx` — the studio UI ported from the design prototype
+- `public/heads/` — landing slideshow WebP portraits and `manifest.json`
 
 ## Scale
 

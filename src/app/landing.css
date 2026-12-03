@@ -1,0 +1,277 @@
+/* Landing page. Visual source: design/landing.html (approved v2).
+   Tokens shared with the studio except --yolk, which is only for
+   ENERATE and the Explore button. Unslop method by @heydamir, CC BY 4.0. */
+
+.landing {
+  --yolk: #e8b63a;
+  --tile: clamp(150px, 19vw, 260px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* Studio body is 14px; v2 landing measures 58ch from the 16px root default. */
+  font-size: 16px;
+  line-height: normal;
+}
+
+.landing a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top bar: avatar, wordmark, menu */
+.landing .top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(16px, 4vw, 48px);
+  border-bottom: 0;
+  background: transparent;
+}
+
+.landing .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line2);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  color: var(--t2);
+  cursor: default;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.landing .icon:hover {
+  background: var(--raised);
+  color: var(--t1);
+}
+
+.landing .icon:active {
+  transform: scale(0.97);
+}
+
+.landing .avatar {
+  padding: 0;
+  overflow: hidden;
+}
+
+.landing .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.landing .mark {
+  justify-self: center;
+  font-weight: 700;
+  font-size: clamp(26px, 4.4vw, 52px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--t1);
+  gap: 0;
+}
+
+.landing .mark b {
+  font-weight: 700;
+  color: var(--yolk);
+  border: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border-radius: 0;
+  background: none;
+  display: inline;
+}
+
+.landing main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 56px);
+  padding: clamp(12px, 3vw, 32px) 0 clamp(36px, 6vw, 72px);
+}
+
+.landing .about {
+  width: min(880px, calc(100% - 32px));
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(24px, 4.5vw, 52px);
+}
+
+.landing .about .k {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t3);
+  margin-bottom: 20px;
+}
+
+.landing .about h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.landing .about .copy {
+  margin-top: 24px;
+  max-width: 58ch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.landing .about p {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.65;
+  color: var(--t2);
+}
+
+/* Sliding row of heads: one full loop every 42s, pause on hover */
+.landing .rail {
+  display: block;
+  width: 100%;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid var(--line2);
+  overflow: hidden;
+  background: var(--deep);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+.landing .track {
+  display: flex;
+  width: max-content;
+  animation: landing-slide 42s linear infinite;
+}
+
+.landing .rail:hover .track {
+  animation-play-state: paused;
+}
+
+.landing .cell {
+  width: var(--tile);
+  aspect-ratio: 1;
+  flex: none;
+  border-right: 1px solid var(--line2);
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+
+.landing .cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.landing .cell:hover img {
+  transform: scale(1.04);
+}
+
+.landing .cell figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(18, 17, 15, 0.72);
+  color: var(--t1);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.landing .cell:hover figcaption {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes landing-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing .track {
+    animation: none;
+  }
+  .landing .rail {
+    overflow-x: auto;
+  }
+}
+
+/* CTA — yolk only here and on ENERATE */
+.landing .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--yolk);
+  color: #17140d;
+  font-weight: 600;
+  font-size: 16px;
+  transition:
+    background 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.landing .cta:hover {
+  background: #f0c24f;
+}
+
+.landing .cta:active {
+  transform: scale(0.97);
+}
+
+.landing .cta svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.landing .cta:hover svg {
+  transform: translateX(3px);
+}
+
+.landing footer {
+  padding: 20px clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t3);
+}
+
+@media (max-width: 560px) {
+  .landing .top {
+    grid-template-columns: 40px 1fr 40px;
+    padding: 16px;
+  }
+  .landing .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .landing {
+    --tile: 168px;
+  }
+}
