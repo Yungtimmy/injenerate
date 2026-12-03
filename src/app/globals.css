@@ -77,6 +77,10 @@ svg.i {
   outline-offset: 2px;
 }
 
+.studio-page {
+  background: var(--bg);
+}
+
 .app {
   display: grid;
   grid-template-rows: 56px 1fr;
@@ -91,34 +95,6 @@ svg.i {
   padding: 0 16px 0 20px;
   border-bottom: 1px solid var(--line);
   background: var(--deep);
-}
-
-.mark {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.01em;
-  color: inherit;
-  text-decoration: none;
-}
-
-.mark i {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--t1);
-  display: grid;
-  place-items: center;
-}
-
-.mark i b {
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--deep);
-  border-radius: 2px;
-  transform: rotate(45deg);
 }
 
 .sp {
@@ -529,6 +505,13 @@ canvas#view {
 .chips,
 .mfoot {
   display: none;
+}
+
+
+@media (max-width: 760px) {
+  .studio-page {
+    padding-bottom: 80px;
+  }
 }
 
 @media (max-width: 760px) {
