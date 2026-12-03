@@ -77,6 +77,10 @@ svg.i {
   outline-offset: 2px;
 }
 
+.studio-page {
+  background: var(--bg);
+}
+
 .app {
   display: grid;
   grid-template-rows: 56px 1fr;
@@ -501,6 +505,13 @@ canvas#view {
 .chips,
 .mfoot {
   display: none;
+}
+
+
+@media (max-width: 760px) {
+  .studio-page {
+    padding-bottom: 80px;
+  }
 }
 
 @media (max-width: 760px) {

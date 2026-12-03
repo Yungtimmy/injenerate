@@ -1,0 +1,87 @@
+/* Shared site footer. Visual source: design/landing.html. Unslop, no gradients, no grow-on-hover. */
+.site-footer {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px 48px;
+}
+
+.site-footer .f-about {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--t2);
+  max-width: 46ch;
+}
+
+.site-footer .f-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-footer .f-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.site-footer .f-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: var(--raised);
+  font-size: 14px;
+  color: var(--t1);
+  text-decoration: none;
+  transition: background 0.2s var(--ease);
+}
+
+.site-footer .f-link:hover {
+  background: var(--hi);
+}
+
+.site-footer .f-link svg {
+  color: var(--t2);
+}
+
+.site-footer .f-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t3);
+}
+
+@media (max-width: 560px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+  }
+  .site-footer .f-side {
+    align-items: flex-start;
+  }
+  .site-footer .f-links {
+    justify-content: flex-start;
+  }
+}
+
+.studio-page .site-footer {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .studio-page .site-footer {
+    margin-bottom: 96px;
+  }
+}

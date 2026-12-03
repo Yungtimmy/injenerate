@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Footer } from "@/components/Footer";
 import { Wordmark } from "@/components/Wordmark";
 import "@/app/landing.css";
 
@@ -78,10 +79,7 @@ export function Landing() {
         </Link>
       </main>
 
-      <footer>
-        <span>INJENERATE</span>
-        <span>Built on Injective</span>
-      </footer>
+      <Footer aboutHref="#about" />
     </div>
   );
 }

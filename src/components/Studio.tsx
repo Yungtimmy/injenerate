@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Footer } from "@/components/Footer";
 import { Wordmark } from "@/components/Wordmark";
 import { resolveRenderStack } from "@/lib/layers";
 import { assetById, assetsInCategory, groupKey, groupsOf } from "@/lib/manifest";
@@ -178,6 +179,7 @@ export function Studio() {
   };
 
   return (
+    <div className="studio-page">
     <div className="app">
       <header className="top">
         <Wordmark size="studio" />
@@ -264,6 +266,8 @@ export function Studio() {
       <div className={toast ? "toast on" : "toast"} id="toast" role="status">
         {toast}
       </div>
+    </div>
+    <Footer aboutHref="/#about" />
     </div>
   );
 }
