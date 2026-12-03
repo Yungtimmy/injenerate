@@ -77,11 +77,7 @@
 }
 
 .studio-page .site-footer {
-  margin-top: 16px;
+  /* Sit just under the last control, not under a 100vh-tall shell. */
+  margin-top: clamp(48px, 6vw, 72px);
 }
 
-@media (max-width: 760px) {
-  .studio-page .site-footer {
-    margin-bottom: 96px;
-  }
-}
