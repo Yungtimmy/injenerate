@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import path from "node:path";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { assetById, manifest } from "@/lib/manifest";
 import { traitDiskPath } from "@/lib/validate-files";
@@ -7,8 +6,8 @@ import { readPngSize } from "@/lib/png";
 import { EXPORT_PX } from "@/lib/export";
 import { layerDestination, paintCharacter, type BitmapLike, type PaintContext } from "@/lib/render";
 
-const CLOTH_2400 = "clothing-ash-cloth-common";
-const CLOTH_3600 = "clothing-ashen-cloak-common";
+const CLOTH_JACKET = "clothing-black-leather-jacket";
+const CLOTH_TOP = "clothing-inj-y2k-top";
 
 function recordContext() {
   const calls: Array<{ image: BitmapLike; x: number; y: number; w: number; h: number }> = [];
@@ -39,7 +38,7 @@ function paintBox(assetId: string, size: number) {
 
 describe("render box", () => {
   it("draws an image background first, full-frame, then the trait", () => {
-    const asset = assetById(CLOTH_3600);
+    const asset = assetById(CLOTH_TOP);
     if (!asset) throw new Error("missing cloth");
     const calls: Array<{ who: string; x: number; y: number; w: number; h: number }> = [];
     const ctx: PaintContext = {
@@ -47,15 +46,15 @@ describe("render box", () => {
       clearRect() {},
       fillRect() {},
       drawImage(image, x, y, w, h) {
-        calls.push({ who: image.width === 3600 ? "background" : "trait", x, y, w, h });
+        calls.push({ who: image.width === 4800 ? "background" : "trait", x, y, w, h });
       },
     };
     paintCharacter(ctx, {
       size: 2048,
-      artboard: 3600,
+      artboard: 4800,
       withBackground: true,
       background: { kind: "image" },
-      backgroundImage: { width: 3600, height: 3600 },
+      backgroundImage: { width: 4800, height: 4800 },
       layers: [{ asset, image: { width: 2400, height: 2400 } }],
     });
     expect(calls).toEqual([
@@ -65,7 +64,7 @@ describe("render box", () => {
   });
 
   it("exports the selected background image into the png", async () => {
-    const found = assetById("body-abyss-flesh-epic");
+    const found = assetById("body-bronzy");
     if (!found) throw new Error("missing body");
     const asset = found;
     const size = 64;
@@ -91,27 +90,27 @@ describe("render box", () => {
       return viewCtx.getImageData(0, 0, size, size).data;
     }
 
-    const ash = await render("background/ash-common.png");
-    const blue = await render("background/fallen-blue-common.png");
+    const cream = await render("background/cream.png");
+    const teal = await render("background/teal.png");
     const clear = await render(null);
     const corner = 0;
     expect(Array.from(clear.slice(corner, corner + 4))[3]).toBe(0);
-    const ashCorner = Array.from(ash.slice(corner, corner + 4));
-    const blueCorner = Array.from(blue.slice(corner, corner + 4));
-    expect(ashCorner[3]).toBe(255);
-    expect(blueCorner[3]).toBe(255);
-    expect(ashCorner).not.toEqual(blueCorner);
+    const creamCorner = Array.from(cream.slice(corner, corner + 4));
+    const tealCorner = Array.from(teal.slice(corner, corner + 4));
+    expect(creamCorner[3]).toBe(255);
+    expect(tealCorner[3]).toBe(255);
+    expect(creamCorner).not.toEqual(tealCorner);
   });
 
-  it("draws a 2400px cloth layer into the same full-canvas box as a 3600px cloth", () => {
-    const small = assetById(CLOTH_2400);
-    const large = assetById(CLOTH_3600);
-    expect(small?.scale).toBe(1.5);
-    expect(large?.scale ?? 1).toBe(1);
+  it("draws every 4800px cloth layer into the same full-canvas box", () => {
+    const aAsset = assetById(CLOTH_JACKET);
+    const bAsset = assetById(CLOTH_TOP);
+    expect(aAsset?.scale ?? 1).toBe(1);
+    expect(bAsset?.scale ?? 1).toBe(1);
 
     for (const size of [128, 1024, 2048]) {
-      const a = paintBox(CLOTH_2400, size);
-      const b = paintBox(CLOTH_3600, size);
+      const a = paintBox(CLOTH_JACKET, size);
+      const b = paintBox(CLOTH_TOP, size);
       expect(a.calls).toHaveLength(1);
       expect(b.calls).toHaveLength(1);
       expect(a.calls[0]).toMatchObject({ x: 0, y: 0, w: size, h: size });
@@ -119,14 +118,12 @@ describe("render box", () => {
       expect(layerDestination(a.asset, size, manifest.canvas.width)).toEqual(
         layerDestination(b.asset, size, manifest.canvas.width),
       );
-      // The seeded prototype multiplied the destination by scale, which clips 1.5× files.
-      expect(size * (small?.scale ?? 1)).not.toBe(a.calls[0].w);
     }
   });
 
   it("paints both cloths onto equal canvases and keeps the export png at 2048", async () => {
     const rendered = await Promise.all(
-      [CLOTH_2400, CLOTH_3600].map(async (id) => {
+      [CLOTH_JACKET, CLOTH_TOP].map(async (id) => {
         const asset = assetById(id);
         if (!asset) throw new Error(id);
         const image = await loadImage(traitDiskPath(asset.file));
@@ -143,46 +140,14 @@ describe("render box", () => {
         const png = canvas.toBuffer("image/png");
         expect(readPngSize(png)).toEqual({ width: 128, height: 128 });
         const pixels = ctx.getImageData(0, 0, 128, 128).data;
-        let minX = 128;
-        let minY = 128;
-        let maxX = -1;
-        let maxY = -1;
         let opaque = 0;
-        for (let y = 0; y < 128; y += 1) {
-          for (let x = 0; x < 128; x += 1) {
-            const alpha = pixels[(y * 128 + x) * 4 + 3];
-            if (alpha > 16) {
-              opaque += 1;
-              if (x < minX) minX = x;
-              if (y < minY) minY = y;
-              if (x > maxX) maxX = x;
-              if (y > maxY) maxY = y;
-            }
-          }
-        }
-        return { id, opaque, box: { minX, minY, maxX, maxY } };
+        for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 16) opaque += 1;
+        return { id, opaque };
       }),
     );
 
     expect(rendered[0].opaque).toBeGreaterThan(20);
     expect(rendered[1].opaque).toBeGreaterThan(20);
-    for (const result of rendered) {
-      expect(result.box.minX).toBeGreaterThanOrEqual(0);
-      expect(result.box.minY).toBeGreaterThanOrEqual(0);
-      expect(result.box.maxX).toBeLessThan(128);
-      expect(result.box.maxY).toBeLessThan(128);
-    }
-
-    const buggy = createCanvas(128, 128);
-    const buggyCtx = buggy.getContext("2d");
-    const small = assetById(CLOTH_2400);
-    const smallImage = await loadImage(path.resolve(traitDiskPath(small!.file)));
-    buggyCtx.drawImage(smallImage, 0, 0, 128 * (small!.scale ?? 1), 128 * (small!.scale ?? 1));
-    const correct = rendered[0];
-    const buggyPixels = buggyCtx.getImageData(0, 0, 128, 128).data;
-    let buggyOpaque = 0;
-    for (let i = 3; i < buggyPixels.length; i += 4) if (buggyPixels[i] > 16) buggyOpaque += 1;
-    expect(buggyOpaque).not.toBe(correct.opaque);
 
     expect(EXPORT_PX).toBe(2048);
     const canvas = createCanvas(EXPORT_PX, EXPORT_PX);

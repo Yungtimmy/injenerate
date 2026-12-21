@@ -45,17 +45,17 @@ describe("selection", () => {
   it("resets one category and resets all back to the defaults", () => {
     let state = initialStudioState();
     const clothing = state.pick.clothing;
-    const horns = state.pick.horns;
+    const mask = state.pick.mask;
     state = selectionReducer(state, { type: "cycle", categoryId: "clothing", dir: 1 });
-    state = selectionReducer(state, { type: "set", categoryId: "horns", assetId: null });
+    state = selectionReducer(state, { type: "set", categoryId: "mask", assetId: null });
     expect(state.pick.clothing).not.toBe(clothing);
-    expect(state.pick.horns).toBeNull();
+    expect(state.pick.mask).toBeNull();
     state = selectionReducer(state, { type: "reset", categoryId: "clothing" });
-    expect(state.pick.clothing).toBe("clothing-ash-cloth-common");
-    expect(state.pick.horns).toBeNull();
+    expect(state.pick.clothing).toBe("clothing-black-leather-jacket");
+    expect(state.pick.mask).toBeNull();
     state = selectionReducer(state, { type: "resetAll" });
     expect(state.pick.clothing).toBe(clothing);
-    expect(state.pick.horns).toBe(horns);
+    expect(state.pick.mask).toBe(mask);
     expect(state.pick).toEqual(initialStudioState().pick);
   });
 
@@ -65,26 +65,26 @@ describe("selection", () => {
     expect(a.pick).toEqual(b.pick);
     expect(a.backgroundId).toBe(b.backgroundId);
     expect(a.pick.body).toBeTruthy();
-    expect(a.pick.eyes).toBeTruthy();
+    expect(a.pick.face).toBeTruthy();
     expect(backgroundOptions().some((option) => option.id === a.backgroundId && option.kind !== "upload")).toBe(true);
     const c = selectionReducer(initialStudioState(), { type: "randomize", rng: mulberry32(8) });
     expect(c.pick).not.toEqual(a.pick);
   });
 
-  it("cycles every background, including the 21 images, and wraps", () => {
+  it("cycles every background, including the 7 images, and wraps", () => {
     const options = backgroundOptions();
     const scenes = sceneBackgrounds();
     const plain = plainBackgrounds();
-    expect(scenes).toHaveLength(21);
+    expect(scenes).toHaveLength(7);
     expect(scenes.every((option) => option.kind === "image")).toBe(true);
     expect(plain.map((option) => option.kind)).toEqual(["transparent", "upload"]);
-    expect(options.filter((option) => option.kind === "image")).toHaveLength(21);
+    expect(options.filter((option) => option.kind === "image")).toHaveLength(7);
     expect(options.some((option) => option.kind === "upload" || option.kind === "color")).toBe(false);
     const none = options.find((option) => option.kind === "transparent");
     expect(none).toBeTruthy();
     expect(backgroundChoiceLabel(none!.id)).toBe("None (transparent)");
     expect(studioCategoryIds().at(-1)).toBe("background");
-    expect(studioCategoryIds().slice(0, 4)).toEqual(["body", "clothing", "eyes", "horns"]);
+    expect(studioCategoryIds().slice(0, 4)).toEqual(["body", "clothing", "face", "mask"]);
 
     let state = initialStudioState();
     expect(state.backgroundId).toBe(defaultBackgroundId());
