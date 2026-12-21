@@ -14,8 +14,8 @@ const SECTION: Record<string, string> = {
   background: "Traits",
   body: "Traits",
   clothing: "Traits",
-  eyes: "Traits",
-  horns: "Traits",
+  face: "Traits",
+  mask: "Traits",
 };
 
 function selectionLabel(assetId: string | null): string {

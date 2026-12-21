@@ -5,14 +5,14 @@ import { layerNumber, resolveRenderStack } from "@/lib/layers";
 describe("layer ordering", () => {
   it("sorts the default character back to front", () => {
     const stack = resolveRenderStack(defaultPick());
-    expect(stack.map((asset) => asset.category)).toEqual(["body", "clothing", "eyes", "horns"]);
-    expect(stack.map((asset) => layerNumber(asset))).toEqual([20, 40, 60, 85]);
+    expect(stack.map((asset) => asset.category)).toEqual(["body", "clothing", "face", "mask"]);
+    expect(stack.map((asset) => layerNumber(asset))).toEqual([20, 40, 60, 80]);
   });
 
   it("drops categories hidden by another selected asset and honours an asset layer override", () => {
     const source: Manifest = {
       version: 1,
-      canvas: { width: 3600, height: 3600 },
+      canvas: { width: 4800, height: 4800 },
       categories: [
         { id: "body", label: "Body", layer: 20, displayOrder: 1, required: true, allowNone: false, defaultAssetId: "body-a" },
         { id: "mouth", label: "Mouth", layer: 50, displayOrder: 2, required: true, allowNone: false, defaultAssetId: "mouth-a" },
@@ -51,12 +51,12 @@ describe("layer ordering", () => {
     expect(stack.map((asset) => asset.id)).toEqual(["body-a", "mask-a", "pet-front"]);
   });
 
-  it("uses the shipped manifest layer table for horns above clothing and eyes", () => {
-    const horns = manifest.categories.find((category) => category.id === "horns");
-    const eyes = manifest.categories.find((category) => category.id === "eyes");
+  it("uses the shipped manifest layer table for mask above face and clothing", () => {
+    const mask = manifest.categories.find((category) => category.id === "mask");
+    const face = manifest.categories.find((category) => category.id === "face");
     const clothing = manifest.categories.find((category) => category.id === "clothing");
-    expect(horns?.layer).toBe(85);
-    expect(eyes?.layer).toBe(60);
+    expect(mask?.layer).toBe(80);
+    expect(face?.layer).toBe(60);
     expect(clothing?.layer).toBe(40);
   });
 });

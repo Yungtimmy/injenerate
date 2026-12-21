@@ -15,13 +15,13 @@ import { readTraitPngSize, traitDiskPath, validateAssetFiles } from "@/lib/valid
 describe("manifest schema", () => {
   it("parses the shipped manifest", () => {
     expect(manifest.version).toBe(1);
-    expect(manifest.canvas).toEqual({ width: 3600, height: 3600 });
-    expect(manifest.assets.length).toBeGreaterThan(90);
+    expect(manifest.canvas).toEqual({ width: 4800, height: 4800 });
+    expect(manifest.assets).toHaveLength(20);
     expect(manifestSchema.parse(manifest).categories.map((category) => category.id)).toEqual([
       "body",
       "clothing",
-      "eyes",
-      "horns",
+      "face",
+      "mask",
     ]);
   });
 
@@ -48,10 +48,10 @@ describe("manifest schema", () => {
 
   it("keeps the founder defaults", () => {
     expect(defaultPick()).toMatchObject({
-      body: "body-abyss-flesh-epic",
-      clothing: "clothing-ash-cloth-common",
-      eyes: "eyes-abyss-flame-eyes",
-      horns: "horns-m-c-obsidian-rare",
+      body: "body-bronzy",
+      clothing: "clothing-black-leather-jacket",
+      face: "face-smile-black",
+      mask: "mask-neon-bandana",
     });
   });
 });
@@ -73,8 +73,8 @@ describe("trait files", () => {
   });
 
   it("reads a png header", () => {
-    const asset = assetById("clothing-ash-cloth-common");
-    expect(asset?.scale).toBe(1.5);
-    expect(readPngSize(readFileSync(traitDiskPath(asset!.src)))).toEqual({ width: 2400, height: 2400 });
+    const asset = assetById("clothing-black-leather-jacket");
+    expect(asset?.scale).toBe(1);
+    expect(readPngSize(readFileSync(traitDiskPath(asset!.src)))).toEqual({ width: 4800, height: 4800 });
   });
 });

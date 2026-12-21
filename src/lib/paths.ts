@@ -13,10 +13,10 @@ export function previewPublicPath(file: string): string {
  * and scaled onto the 1024 preview copies.
  */
 export const THUMB_CROP: Record<string, [number, number, number]> = {
-  body: [260, 320, 1600],
-  horns: [700, 420, 860],
-  eyes: [560, 900, 460],
-  clothing: [700, 1150, 1100],
+  body: [300, 480, 1480],
+  clothing: [380, 1180, 1340],
+  face: [860, 720, 700],
+  mask: [520, 420, 1120],
 };
 
 export function thumbStyle(
