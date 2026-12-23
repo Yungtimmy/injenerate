@@ -1,4 +1,4 @@
-type IconName = "l" | "r" | "reset" | "dl" | "img" | "none" | "shuffle";
+type IconName = "l" | "r" | "reset" | "dl" | "img" | "none" | "shuffle" | "save" | "check" | "search" | "grid" | "chart";
 
 const PATHS: Record<IconName, string[]> = {
   l: ["m15 18-6-6 6-6"],
@@ -7,6 +7,16 @@ const PATHS: Record<IconName, string[]> = {
   dl: ["M12 15V3", "m7 10 5 5 5-5", "M5 21h14"],
   img: ["M3 3h18v18H3z", "M9 9h.01", "m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"],
   none: ["M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "m5.7 5.7 12.6 12.6"],
+  save: ["M6 4h12v16l-6-4-6 4z"],
+  check: ["m5 12 5 5 9-10"],
+  search: ["m20 20-4-4"],
+  grid: [
+    "M4 4h6.5v6.5H4z",
+    "M13.5 4H20v6.5h-6.5z",
+    "M4 13.5h6.5V20H4z",
+    "M13.5 13.5H20V20h-6.5z",
+  ],
+  chart: ["M5 19V11", "M12 19V5", "M19 19v-6"],
   shuffle: [
     "m16 3 4 4-4 4",
     "m16 17 4 4-4 4",
@@ -32,7 +42,13 @@ export function Icon({ name }: { name: IconName }) {
           <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
         </>
       ) : null}
-      {name !== "none" && name !== "img"
+      {name === "search" ? (
+        <>
+          <circle cx="11" cy="11" r="6" />
+          <path d="m20 20-4-4" />
+        </>
+      ) : null}
+      {name !== "none" && name !== "img" && name !== "search"
         ? PATHS[name].map((d) => <path key={d} d={d} />)
         : null}
     </svg>
