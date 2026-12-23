@@ -66,7 +66,7 @@ describe("row-level security", () => {
     await client?.end();
   });
 
-  it("lets an anonymous visitor insert a valid character and blocks reads", async () => {
+  it("lets an anonymous visitor insert a valid character and read saved characters", async () => {
     if (!ready || !client) return;
     await client.query("begin");
     try {
@@ -87,7 +87,8 @@ describe("row-level security", () => {
           }),
         ],
       );
-      await expect(client.query("select id from public.saved_characters")).rejects.toThrow(/permission denied/i);
+      const visible = await client.query("select id, preview_mime from public.saved_characters");
+      expect((visible.rowCount ?? 0) > 0).toBe(true);
     } finally {
       await client.query("rollback");
     }
@@ -120,19 +121,8 @@ describe("row-level security", () => {
     }
   });
 
-  it("lets only an admin read saved characters", async () => {
+  it("lets an anonymous visitor read saved characters and blocks updates and deletes", async () => {
     if (!ready || !client) return;
-    const adminId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-    const otherId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
-    await client.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [
-      adminId,
-      "admin@example.com",
-    ]);
-    await client.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [
-      otherId,
-      "other@example.com",
-    ]);
-    await client.query("insert into public.admins (user_id) values ($1) on conflict do nothing", [adminId]);
     await client.query(
       `insert into public.saved_characters
         (visitor_id, combo_key, pick, background_id, source, config_hash)
@@ -140,7 +130,7 @@ describe("row-level security", () => {
        on conflict (visitor_id, combo_key) do nothing`,
       [
         "2f1c0a6e-7b44-4d2a-9c1e-6a8b0d4f9999",
-        "rls-admin-read",
+        "rls-public-read",
         JSON.stringify({
           body: "body-bronzy",
           clothing: "clothing-black-leather-jacket",
@@ -152,20 +142,13 @@ describe("row-level security", () => {
 
     await client.query("begin");
     try {
-      await client.query("set local role authenticated");
-      await client.query("select set_config('request.jwt.claim.sub', $1, true)", [otherId]);
-      const hidden = await client.query("select id from public.saved_characters");
-      expect(hidden.rowCount).toBe(0);
-    } finally {
-      await client.query("rollback");
-    }
-
-    await client.query("begin");
-    try {
-      await client.query("set local role authenticated");
-      await client.query("select set_config('request.jwt.claim.sub', $1, true)", [adminId]);
-      const visible = await client.query("select id from public.saved_characters");
+      await client.query("set local role anon");
+      const visible = await client.query("select id, name, preview_mime from public.saved_characters");
       expect((visible.rowCount ?? 0) > 0).toBe(true);
+      await client.query("savepoint before_update");
+      await expect(client.query("update public.saved_characters set name = 'Nope'")).rejects.toThrow(/permission denied/i);
+      await client.query("rollback to savepoint before_update");
+      await expect(client.query("delete from public.saved_characters")).rejects.toThrow(/permission denied/i);
     } finally {
       await client.query("rollback");
     }
@@ -199,9 +182,10 @@ describe("row-level security", () => {
       );
       expect(Object.keys(result.rows[0] ?? {}).sort()).toEqual(["id", "name", "source"]);
       expect(result.rows[0]?.source).toBe("download");
-      await expect(client.query("select pick, preview_bytes from public.saved_characters")).rejects.toThrow(
-        /permission denied/i,
-      );
+      const readable = await client.query("select id from public.saved_characters where combo_key = $1", [
+        "publishable-upsert",
+      ]);
+      expect(readable.rowCount).toBe(1);
     } finally {
       await client.query("rollback");
     }

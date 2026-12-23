@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the dev server. `/` is the landing page; the builder is at `/studio`. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Save character stores the current traits in the database for Kitchen. Download Character writes `injenerate-<hash>.png` at 2048 × 2048 and also records that combination. The URL `?c=` restores that character. Kitchen at `/kitchen` is admin-only.
+Open the dev server. `/` is the landing page; the builder is at `/studio`. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Save character stores the current traits in the database for Kitchen. Download Character writes `injenerate-<hash>.png` at 2048 × 2048 and also records that combination. The URL `?c=` restores that character. Kitchen at `/kitchen` shows the saved characters.
 
 Keyboard: ← → cycle the active category, ↑ ↓ change category.
 
@@ -32,7 +32,7 @@ npm run build
 
 `npm test` covers the manifest schema, every `src` on disk, native width × scale = 3600, URL round-trip, layer order, and a 2048 export, including a render check that a 2400px cloth covers the same box as a 3600px cloth.
 
-The app now runs as a Next.js server so save validation and Kitchen auth can stay on the server. This repo does not configure Vercel and does not deploy. Saved-character setup is in [docs/KITCHEN.md](docs/KITCHEN.md).
+The app now runs as a Next.js server so save validation can stay on the server. This repo does not configure Vercel and does not deploy. Saved-character setup is in [docs/KITCHEN.md](docs/KITCHEN.md).
 
 ## Docs
 
@@ -40,4 +40,4 @@ The app now runs as a Next.js server so save validation and Kitchen auth can sta
 - [docs/BRIEF.md](docs/BRIEF.md) — founder brief
 - [docs/BUILD.md](docs/BUILD.md) — repo map and the scale rule
 - [docs/INJECTIVE.md](docs/INJECTIVE.md) — minting seam (not built)
-- [docs/KITCHEN.md](docs/KITCHEN.md) — saved characters, RLS, Kitchen admin setup
+- [docs/KITCHEN.md](docs/KITCHEN.md) — saved characters, RLS, and the public Kitchen gallery

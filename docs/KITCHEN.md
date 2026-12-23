@@ -1,6 +1,6 @@
 # Saved characters and Kitchen
 
-The studio can save a character, and a download also records that combination. Kitchen at `/kitchen` is the admin gallery of those rows.
+The studio can save a character, and a download also records that combination. Kitchen at `/kitchen` is the public gallery of those rows.
 
 ## Architecture choice
 
@@ -8,12 +8,12 @@ The v1 app was a static export. Saving and Kitchen now run as a Next.js server o
 
 - `POST /api/characters` validates the selection against `src/data/manifest.json`, then calls `upsert_saved_character`.
 - That function is `security definer`. It validates through the existing trigger, rate-limits, keeps one row per visitor and combination, and upgrades a download to a save. It returns only `id`, `source`, and `name`.
-- Kitchen pages check the admin session on the server before any saved character is loaded.
-- Kitchen reads use the signed-in admin session and the publishable key. RLS still allows select only when `is_kitchen_admin()` is true.
+- Kitchen pages load saved characters with the publishable key. No sign-in is required.
+- RLS lets the anon and authenticated roles select saved characters, including preview images. Updates and deletes stay denied.
 
 The hosted project can run with only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `SUPABASE_SECRET_KEY` is optional.
 
-Row-level security is still the database boundary. An anonymous visitor can save through the upsert function and cannot read saved characters. Only an admin can read them.
+Row-level security is still the database boundary. An anonymous visitor can save through the upsert function and can read the Kitchen gallery. Anonymous updates and deletes stay denied.
 
 If the database env vars are missing, `/studio` still works. Save and download still composite the PNG. The save request fails with a toast.
 
@@ -40,13 +40,10 @@ Local verification can use Postgres through `DATABASE_URL` when Supabase is not 
 
 Catalog tables `trait_categories`, `trait_assets`, and `trait_backgrounds` are seeded from the current manifest. A trigger rejects unknown traits, missing required categories, and oversized images.
 
-`public.admins` lists Supabase Auth user ids that may open Kitchen.
-
 ## RLS
 
 - `anon` / `authenticated`: `INSERT` on `saved_characters`
-- `anon`: no `SELECT`
-- `authenticated`: `SELECT` only when `auth.uid()` is in `admins`
+- `anon` / `authenticated`: `SELECT` on `saved_characters`
 - no visitor `UPDATE` or `DELETE` policies
 - catalog tables are readable, not writable, by API roles
 
@@ -66,19 +63,12 @@ Abuse protection: 30 new combinations per visitor per hour, enforced in the trig
 
 The required vars are the project URL and the publishable key. Never put a secret key in a `NEXT_PUBLIC_` variable.
 
-## Create an admin
+## Apply migrations
 
-1. Create a Supabase project. This repo does not create one.
-2. Run `supabase/migrations/20261223120000_saved_characters.sql`, then `supabase/migrations/20261223140000_publishable_upsert.sql`, in the SQL editor.
-3. In Authentication, add a user with email and password. Turn off public sign-ups if you do not want visitors creating accounts.
-4. Copy that user's UUID and insert it:
-
-```sql
-insert into public.admins (user_id) values ('paste-auth-user-uuid');
-```
-
-5. Set the env vars on Vercel. Do not deploy from this change until you choose to.
-6. Open `/kitchen` and sign in with that email and password.
+1. Use the existing Supabase project.
+2. If they are not already applied, run `supabase/migrations/20261223120000_saved_characters.sql`, then `supabase/migrations/20261223140000_publishable_upsert.sql`.
+3. Run `supabase/migrations/20261223150000_kitchen_public_read.sql`.
+4. Set the URL and publishable key. Open `/kitchen`. No sign-in is required.
 
 ## Local Postgres
 
@@ -86,4 +76,4 @@ insert into public.admins (user_id) values ('paste-auth-user-uuid');
 bash scripts/setup-local-db.sh
 ```
 
-Then set `DATABASE_URL`, `KITCHEN_LOCAL_EMAIL`, and `KITCHEN_LOCAL_PASSWORD` in `.env.local` and run `npm run dev`. Apply both SQL files after the local auth stub in `scripts/local-auth-stub.sql`.
+Then set `DATABASE_URL` in `.env.local` and run `npm run dev`. Apply all three SQL files after the local auth stub in `scripts/local-auth-stub.sql`.

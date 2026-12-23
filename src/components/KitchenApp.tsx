@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/Wordmark";
 import { Icon } from "@/components/Icon";
 import { previewPublicPath } from "@/lib/paths";
@@ -96,7 +95,6 @@ export function KitchenApp({
   rows: SavedCharacter[];
   view: "characters" | "traits";
 }) {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CategoryFilter>("all");
   const [order, setOrder] = useState<"newest" | "oldest">("newest");
@@ -124,11 +122,6 @@ export function KitchenApp({
     link.click();
   };
 
-  const signOut = async () => {
-    await fetch("/api/kitchen/logout", { method: "POST" });
-    router.refresh();
-  };
-
   return (
     <div className="kitchen-shell">
       <aside className="kitchen-side">
@@ -147,13 +140,6 @@ export function KitchenApp({
             Trait usage
           </Link>
         </nav>
-        <div className="foot">
-          <span className="av">A</span>
-          Admin
-          <button type="button" className="out" onClick={() => void signOut()}>
-            Sign out
-          </button>
-        </div>
       </aside>
       <main className="kitchen-main">
         {view === "traits" ? (
