@@ -1,11 +1,9 @@
 import { Pool } from "pg";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { createServerSupabase } from "@/lib/supabase/server";
 import {
   localDatabaseUrl,
   storeMode,
   supabasePublishableKey,
-  supabaseSecretKey,
   supabaseUrl,
 } from "@/lib/store-mode";
 import type { SaveSource, ValidatedSave } from "@/lib/save-character";
@@ -88,15 +86,8 @@ function getPublishableClient(): SupabaseClient {
   return publishableClient;
 }
 
-async function getKitchenReadClient(): Promise<SupabaseClient> {
-  const session = await createServerSupabase();
-  if (session) return session;
-  const url = supabaseUrl();
-  const secret = supabaseSecretKey();
-  if (url && secret) {
-    return createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
-  }
-  throw new Error("Kitchen session is not available");
+function getKitchenReadClient(): SupabaseClient {
+  return getPublishableClient();
 }
 
 function asIso(value: Date | string): string {
@@ -207,7 +198,7 @@ export async function listSavedCharacters(): Promise<SavedCharacter[]> {
     );
     return result.rows.map(mapRow);
   }
-  const { data, error } = await (await getKitchenReadClient())
+  const { data, error } = await getKitchenReadClient()
     .from("saved_characters")
     .select(LIST_COLUMNS)
     .order("updated_at", { ascending: false });
@@ -225,7 +216,7 @@ export async function getSavedCharacter(id: string): Promise<SavedCharacter | nu
     );
     return result.rows[0] ? mapRow(result.rows[0]) : null;
   }
-  const { data, error } = await (await getKitchenReadClient())
+  const { data, error } = await getKitchenReadClient()
     .from("saved_characters")
     .select(LIST_COLUMNS)
     .eq("id", id)
@@ -258,7 +249,7 @@ async function getSavedImage(
     if (!row?.mime || !row.bytes) return null;
     return { mime: row.mime, bytes: row.bytes };
   }
-  const { data, error } = await (await getKitchenReadClient())
+  const { data, error } = await getKitchenReadClient()
     .from("saved_characters")
     .select(`${mimeColumn}, ${bytesColumn}`)
     .eq("id", id)
@@ -275,25 +266,4 @@ async function getSavedImage(
 function decodeBytea(raw: string): Buffer {
   if (raw.startsWith("\\x")) return Buffer.from(raw.slice(2), "hex");
   return Buffer.from(raw, "base64");
-}
-
-export async function currentUserIsKitchenAdmin(): Promise<boolean> {
-  if (storeMode() === "postgres") {
-    const email = process.env.KITCHEN_LOCAL_EMAIL?.trim();
-    return Boolean(email);
-  }
-  if (storeMode() !== "supabase") return false;
-  const supabase = await createServerSupabase();
-  if (!supabase) return false;
-  const { data, error } = await supabase.rpc("is_kitchen_admin");
-  if (error) throw new Error(error.message);
-  return data === true;
-}
-
-export async function listAdminIds(): Promise<string[]> {
-  if (storeMode() === "postgres") {
-    const email = process.env.KITCHEN_LOCAL_EMAIL?.trim();
-    return email ? [`local:${email}`] : [];
-  }
-  return [];
 }

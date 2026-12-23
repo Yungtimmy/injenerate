@@ -29,11 +29,3 @@ export function storeMode(): StoreMode {
   if (localDatabaseUrl()) return "postgres";
   return "off";
 }
-
-export function kitchenAuthMode(): "supabase" | "local" | "off" {
-  if (supabaseConfigured()) return "supabase";
-  if (localDatabaseUrl() && process.env.KITCHEN_LOCAL_EMAIL && process.env.KITCHEN_LOCAL_PASSWORD) {
-    return "local";
-  }
-  return "off";
-}
