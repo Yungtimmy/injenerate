@@ -15,6 +15,7 @@ import {
 import { loadPreview } from "@/lib/draw";
 import { compositePngBlob } from "@/lib/draw";
 import { exportFilename } from "@/lib/export";
+import { persistCharacter } from "@/lib/persist-character";
 import { initialStudioState, selectionReducer, type StudioAction, type StudioState } from "@/lib/selection";
 import { decodeConfig, encodeConfig } from "@/lib/url";
 import { BackgroundPanel } from "@/components/BackgroundPanel";
@@ -22,6 +23,7 @@ import { CategoryChips, CategoryRail } from "@/components/CategoryRail";
 import { DownloadButton } from "@/components/DownloadButton";
 import { Icon } from "@/components/Icon";
 import { Preview } from "@/components/Preview";
+import { SaveDialog } from "@/components/SaveDialog";
 import { TraitPanel } from "@/components/TraitPanel";
 
 function useStudio() {
@@ -65,8 +67,12 @@ function useStudio() {
 export function Studio() {
   const { state, dispatch } = useStudio();
   const [uploadUrl, setUploadUrl] = useState<string | null>(null);
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [savedKey, setSavedKey] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const toastTimer = useRef<number | null>(null);
 
@@ -141,7 +147,24 @@ export function Studio() {
       if (previous) URL.revokeObjectURL(previous);
       return url;
     });
+    setUploadFile(file);
     dispatch({ type: "background", backgroundId: UPLOAD_BACKGROUND_ID });
+  };
+
+  const currentKey = `${JSON.stringify(state.pick)}|${state.backgroundId}|${uploadUrl ?? ""}`;
+  const saved = savedKey === currentKey;
+
+  const persist = async (source: "save" | "download", name?: string | null) => {
+    const result = await persistCharacter({
+      pick: state.pick,
+      background,
+      layers: stack,
+      source,
+      name,
+      uploadFile,
+    });
+    if (result.ok && source === "save") setSavedKey(currentKey);
+    return result;
   };
 
   const onDownload = async () => {
@@ -158,6 +181,7 @@ export function Studio() {
       if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file] });
+          void persist("download");
           return;
         } catch (error) {
           if (error instanceof DOMException && error.name === "AbortError") return;
@@ -170,11 +194,28 @@ export function Studio() {
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 2000);
       showToast(`Saved ${name}`);
+      void persist("download");
     } catch (error) {
       console.error(error);
       showToast("Could not export the PNG");
     } finally {
       setBusy(false);
+    }
+  };
+
+  const onSave = async (name: string) => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const result = await persist("save", name);
+      if (!result.ok) {
+        showToast(result.error);
+        return;
+      }
+      setSaveOpen(false);
+      showToast("Saved to Kitchen");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -205,6 +246,16 @@ export function Studio() {
         >
           <Icon name="reset" />
           <span className="t">Reset all</span>
+        </button>
+        <button
+          type="button"
+          className="btn sec"
+          id="saveTop"
+          title={saved ? "Saved" : "Save character"}
+          onClick={() => setSaveOpen(true)}
+        >
+          <Icon name={saved ? "check" : "save"} />
+          <span className="t">{saved ? "Saved" : "Save character"}</span>
         </button>
         <DownloadButton id="dlTop" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
       </header>
@@ -250,8 +301,26 @@ export function Studio() {
         >
           <Icon name="reset" />
         </button>
-        <DownloadButton id="dlM" className="btn pri" label="Download character" busy={busy} onClick={() => void onDownload()} />
+        <button
+          type="button"
+          className="btn sec"
+          id="saveM"
+          title={saved ? "Saved" : "Save character"}
+          onClick={() => setSaveOpen(true)}
+        >
+          <Icon name={saved ? "check" : "save"} />
+          {saved ? "Saved" : "Save"}
+        </button>
+        <DownloadButton id="dlM" className="btn pri" label="Download" busy={busy} onClick={() => void onDownload()} />
       </div>
+      <SaveDialog
+        open={saveOpen}
+        layers={stack}
+        background={background}
+        busy={saving}
+        onCancel={() => setSaveOpen(false)}
+        onSave={(name) => void onSave(name)}
+      />
       <input
         ref={fileRef}
         type="file"

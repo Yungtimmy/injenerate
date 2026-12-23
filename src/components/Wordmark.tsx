@@ -2,7 +2,7 @@ import Link from "next/link";
 import "./Wordmark.css";
 
 type WordmarkProps = {
-  size: "landing" | "studio" | "footer";
+  size: "landing" | "studio" | "footer" | "kitchen";
 };
 
 /** INJ in cream, ENERATE in yolk #e8b63a. Links home. */

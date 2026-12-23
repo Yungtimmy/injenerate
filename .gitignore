@@ -6,3 +6,7 @@ out
 .DS_Store
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.data

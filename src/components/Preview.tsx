@@ -8,9 +8,11 @@ import { drawCharacter } from "@/lib/draw";
 export function Preview({
   layers,
   background,
+  compact = false,
 }: {
   layers: Asset[];
   background: ResolvedBackground;
+  compact?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -63,19 +65,23 @@ export function Preview({
   }, [layerKey, background, layers]);
 
   return (
-    <div className="frame">
+    <div className={compact ? "frame compact" : "frame"}>
       <div
         className={solid ? "canvasbox solid" : "canvasbox"}
-        id="box"
+        id={compact ? undefined : "box"}
         ref={boxRef}
         style={background.kind === "color" && background.value ? { backgroundColor: background.value } : undefined}
       >
-        <canvas id="view" ref={canvasRef} aria-label="Character preview" />
+        <canvas id={compact ? undefined : "view"} ref={canvasRef} aria-label="Character preview" />
       </div>
-      <span className="crop tl" />
-      <span className="crop tr" />
-      <span className="crop bl" />
-      <span className="crop br" />
+      {compact ? null : (
+        <>
+          <span className="crop tl" />
+          <span className="crop tr" />
+          <span className="crop bl" />
+          <span className="crop br" />
+        </>
+      )}
     </div>
   );
 }

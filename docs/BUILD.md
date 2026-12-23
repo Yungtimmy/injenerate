@@ -19,7 +19,7 @@ Native width × `asset.scale` (default 1) must equal 3600. A 2400px cloth and a 
 
 ## Backgrounds
 
-Background is the fifth rail category. Plain is None (transparent) plus upload. Scenes are the 21 Drive images. Arrows cycle None and the scenes; the default and reset are transparent. Export draws a selected scene first, full-frame, then the trait stack. Uploads stay in the browser session. A shared `?c=` link restores traits and the background. Download is always 2048 × 2048.
+Background is the fifth rail category. Plain is None (transparent) plus upload. Scenes are the 21 Drive images. Arrows cycle None and the scenes; the default and reset are transparent. Export draws a selected scene first, full-frame, then the trait stack. A custom upload is stored with the saved row so Kitchen can show it. A shared `?c=` link restores traits and the background. Download is always 2048 × 2048. Save character and Download both write one row per visitor and combination.
 
 ## Commands
 
@@ -31,4 +31,4 @@ npm run build
 npm run dev
 ```
 
-`npm run build` is a static export (`output: 'export'`). It does not deploy.
+`npm run build` produces a Next.js server build. Saving and Kitchen need the env vars in `.env.example`. It does not deploy.

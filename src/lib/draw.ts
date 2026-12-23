@@ -138,6 +138,33 @@ export async function compositePngBlob(options: {
   });
 }
 
+/** Small composite used as the Kitchen preview. Kept well under the save payload cap. */
+export async function previewImageBlob(options: {
+  layers: Asset[];
+  background: ResolvedBackground;
+}): Promise<Blob> {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2d context unavailable");
+  await drawCharacter(ctx, {
+    size,
+    layers: options.layers,
+    background: options.background,
+    withBackground: options.background.kind !== "transparent",
+    quality: "preview",
+  });
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("preview encode failed"))),
+      "image/webp",
+      0.86,
+    );
+  });
+}
+
 const swatches = new Map<string, Promise<string>>();
 
 /** Dominant bright colour sampled from the preview, used for variant chips. */

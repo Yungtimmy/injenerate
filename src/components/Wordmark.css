@@ -18,7 +18,8 @@
   font-size: clamp(26px, 4.4vw, 52px);
 }
 
-.wordmark-studio {
+.wordmark-studio,
+.wordmark-kitchen {
   display: inline-flex;
   align-items: center;
   flex: none;
