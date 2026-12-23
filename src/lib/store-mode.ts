@@ -1,36 +1,39 @@
-export type StoreMode = "firebase" | "off";
+export type StoreMode = "supabase" | "postgres" | "off";
 
-export function firebaseProjectId(): string | null {
-  return process.env.FIREBASE_PROJECT_ID?.trim() || process.env.GCLOUD_PROJECT?.trim() || null;
+export function supabaseUrl(): string | null {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || process.env.SUPABASE_URL?.trim() || null;
 }
 
-export function firebaseClientEmail(): string | null {
-  return process.env.FIREBASE_CLIENT_EMAIL?.trim() || null;
+export function supabasePublishableKey(): string | null {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+    null
+  );
 }
 
-export function firebasePrivateKey(): string | null {
-  const raw = process.env.FIREBASE_PRIVATE_KEY;
-  if (!raw) return null;
-  return raw.replace(/\\n/g, "\n");
+export function supabaseSecretKey(): string | null {
+  return process.env.SUPABASE_SECRET_KEY?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || null;
 }
 
-export function firebaseApiKey(): string | null {
-  return process.env.FIREBASE_API_KEY?.trim() || null;
+export function localDatabaseUrl(): string | null {
+  return process.env.DATABASE_URL?.trim() || null;
 }
 
-export function firebaseEmulatorEnabled(): boolean {
-  return Boolean(process.env.FIRESTORE_EMULATOR_HOST?.trim() && firebaseProjectId());
-}
-
-export function firebaseConfigured(): boolean {
-  if (firebaseEmulatorEnabled()) return true;
-  return Boolean(firebaseProjectId() && firebaseClientEmail() && firebasePrivateKey() && firebaseApiKey());
+export function supabaseConfigured(): boolean {
+  return Boolean(supabaseUrl() && supabasePublishableKey() && supabaseSecretKey());
 }
 
 export function storeMode(): StoreMode {
-  return firebaseConfigured() ? "firebase" : "off";
+  if (supabaseConfigured()) return "supabase";
+  if (localDatabaseUrl()) return "postgres";
+  return "off";
 }
 
-export function kitchenAuthMode(): "firebase" | "off" {
-  return firebaseConfigured() ? "firebase" : "off";
+export function kitchenAuthMode(): "supabase" | "local" | "off" {
+  if (supabaseConfigured()) return "supabase";
+  if (localDatabaseUrl() && process.env.KITCHEN_LOCAL_EMAIL && process.env.KITCHEN_LOCAL_PASSWORD) {
+    return "local";
+  }
+  return "off";
 }
