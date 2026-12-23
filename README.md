@@ -40,4 +40,4 @@ The app now runs as a Next.js server so save validation and Kitchen auth can sta
 - [docs/BRIEF.md](docs/BRIEF.md) — founder brief
 - [docs/BUILD.md](docs/BUILD.md) — repo map and the scale rule
 - [docs/INJECTIVE.md](docs/INJECTIVE.md) — minting seam (not built)
-- [docs/KITCHEN.md](docs/KITCHEN.md) — saved characters, RLS, Kitchen admin setup
+- [docs/KITCHEN.md](docs/KITCHEN.md) — saved characters, Firestore rules, Kitchen admin setup

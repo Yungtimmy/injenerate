@@ -130,7 +130,7 @@ public/assets/manifest.json, public/assets/<category>/*.png
 - **Minting:** add a `/mint` flow that uploads the exported PNG and metadata (IPFS/Arweave), then calls a CW721 contract via the Injective wallet (Keplr/Leap/MetaMask through `@injectivelabs/wallet-ts`). The `configHash` enforces uniqueness on-chain or in the indexer.
 - **Rarity:** `asset.rarity` weights feed both a **Randomize** button (weighted pick per category) and the rarity score.
 - **Trait locking:** add `locked: Set<categoryId>` to the state, which Randomize respects.
-- **Saved designs / collections:** v1 uses URL plus localStorage. Later this moves to Supabase keyed by wallet address.
+- **Saved designs / collections:** v1 uses URL plus localStorage. Saved characters now live in Cloud Firestore; Kitchen reads them for admins.
 - **Marketplace:** out of scope. Metadata stays standard so existing Injective marketplaces (e.g. Talis) can list it.
 
 ## 10. Test plan (founder step 10)

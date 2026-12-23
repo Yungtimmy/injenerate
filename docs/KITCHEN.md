@@ -6,81 +6,83 @@ The studio can save a character, and a download also records that combination. K
 
 The v1 app was a static export. Saving and Kitchen now run as a Next.js server on Vercel:
 
-- `POST /api/characters` validates the selection against `src/data/manifest.json`, rate-limits, and writes the row.
+- `POST /api/characters` validates the selection against `src/data/manifest.json`, rate-limits, and writes the document.
 - Kitchen pages check the admin session on the server before any saved character is loaded.
-- The service/secret key stays on the server. The browser never receives it.
+- The Firebase service account stays on the server. The browser never receives it.
 
-Row-level security is still the database boundary. An anonymous visitor can insert a saved character and cannot read saved characters. Only an admin can read them.
+Cloud Firestore holds the saved characters. Firebase Authentication signs Kitchen admins in. Firestore security rules deny client reads and writes of saved characters. The Admin SDK bypasses those rules only after the server has validated the save or confirmed the admin session.
 
-If the database env vars are missing, `/studio` still works. Save and download still composite the PNG. The save request fails with a toast.
+If the Firebase env vars are missing, `/studio` still works. Save and download still composite the PNG. The save request fails with a toast.
 
-Local verification can use Postgres through `DATABASE_URL` when Supabase is not configured. That path is for development only. Production uses Supabase.
+Firebase Storage needs the paid Blaze plan, so previews stay in Firestore as compressed WebP images. A custom background upload is stored in a sibling document so each document stays under the 1 MiB limit.
 
 ## Schema
 
-`public.saved_characters`
+`saved_characters/{id}`
 
-| column | meaning |
+| field | meaning |
 |---|---|
-| `id` | row id |
-| `visitor_id` | anonymous id kept in the browser |
-| `combo_key` | trait picks + background (+ upload fingerprint) |
+| `id` | SHA-256 of visitor id and combination |
+| `visitorId` | anonymous id kept in the browser |
+| `comboKey` | trait picks + background (+ upload fingerprint) |
 | `pick` | every trait category |
-| `background_id` | catalog background, or `bg-upload` |
+| `backgroundId` | catalog background, or `bg-upload` |
 | `name` | optional visitor name, up to 80 characters |
 | `source` | `save` or `download` |
-| `preview_bytes` | composite preview for Kitchen |
-| `upload_bytes` | custom background image, when used |
-| `created_at` / `updated_at` | first save and latest save |
+| `previewBytes` | compressed composite preview for Kitchen |
+| `hasUpload` | true when a custom background was stored |
+| `createdAt` / `updatedAt` | first save and latest save |
 
-`unique (visitor_id, combo_key)` keeps one row per visitor and combination. Saving the same character twice updates that row. If the first write came from Download and the same visitor later taps Save, `source` becomes `save`. A later download does not change a `save` row back to `download`.
+The document id is derived from visitor and combination, so saving the same character twice updates that document. If the first write came from Download and the same visitor later taps Save, `source` becomes `save`. A later download does not change a `save` document back to `download`.
 
-Catalog tables `trait_categories`, `trait_assets`, and `trait_backgrounds` are seeded from the current manifest. A trigger rejects unknown traits, missing required categories, and oversized images.
+`saved_character_uploads/{id}` stores the custom background image for that character.
 
-`public.admins` lists Supabase Auth user ids that may open Kitchen.
+`admins/{uid}` lists Firebase Auth user ids that may open Kitchen.
 
-## RLS
+`save_rate_limits/{visitorId}` counts new combinations per visitor per hour.
 
-- `anon` / `authenticated`: `INSERT` on `saved_characters`
-- `anon`: no `SELECT`
-- `authenticated`: `SELECT` only when `auth.uid()` is in `admins`
-- no visitor `UPDATE` or `DELETE` policies
-- catalog tables are readable, not writable, by API roles
+## Security rules
 
-The app server writes with the secret key after validation. Direct PostgREST inserts still hit the trigger.
+`firestore.rules` denies all client access to saved characters, uploads, and rate-limit documents. An authenticated admin may read only their own `admins/{uid}` document. Clients cannot write admin records.
 
-Abuse protection: 30 new combinations per visitor per hour, enforced in the trigger and again on the server. Payloads are size-capped.
+The Next.js server validates every save against the manifest before the Admin SDK writes.
+
+Abuse protection: 30 new combinations per visitor per hour, plus payload size caps.
 
 ## Environment variables
 
 | name | where | purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | browser + server | project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | publishable key |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | optional fallback | legacy anon key |
-| `SUPABASE_SECRET_KEY` | server only | secret key, bypasses RLS after the server checks admin |
-| `SUPABASE_SERVICE_ROLE_KEY` | optional fallback | legacy service role key |
+| `FIREBASE_PROJECT_ID` | server | Firebase project id |
+| `FIREBASE_CLIENT_EMAIL` | server | service account email |
+| `FIREBASE_PRIVATE_KEY` | server | service account private key, with `\n` for newlines |
+| `FIREBASE_API_KEY` | server | Web API key used by the Kitchen login route |
 
-Never put the secret key in a `NEXT_PUBLIC_` variable.
+Never put the service account key in a `NEXT_PUBLIC_` variable.
+
+Optional emulator vars: `FIRESTORE_EMULATOR_HOST`, `FIREBASE_AUTH_EMULATOR_HOST`.
 
 ## Create an admin
 
-1. Create a Supabase project. This repo does not create one.
-2. Run `supabase/migrations/20261223120000_saved_characters.sql` in the SQL editor.
-3. In Authentication, add a user with email and password. Turn off public sign-ups if you do not want visitors creating accounts.
-4. Copy that user's UUID and insert it:
+1. Create a Firebase project. This repo does not create one.
+2. Enable Cloud Firestore and Email/Password sign-in.
+3. Create a service account key and set the env vars above.
+4. In Authentication, add a user with email and password. Turn off public sign-ups if you do not want visitors creating accounts.
+5. Copy that user's UID and create the admin document:
 
-```sql
-insert into public.admins (user_id) values ('paste-auth-user-uuid');
+```
+admins/{uid}
 ```
 
-5. Set the env vars on Vercel. Do not deploy from this change until you choose to.
-6. Open `/kitchen` and sign in with that email and password.
+The document can be empty, or hold `{ "email": "admin@example.com" }`. Create it in the Firebase console. Clients cannot write this collection.
 
-## Local Postgres
+6. Deploy `firestore.rules` when you choose to. This change does not deploy.
+7. Open `/kitchen` and sign in with that email and password.
+
+## Local emulator
 
 ```bash
-bash scripts/setup-local-db.sh
+npx firebase emulators:start --only auth,firestore --project demo-injenerate
 ```
 
-Then set `DATABASE_URL`, `KITCHEN_LOCAL_EMAIL`, and `KITCHEN_LOCAL_PASSWORD` in `.env.local` and run `npm run dev`. Apply the same SQL file after the local auth stub in `scripts/local-auth-stub.sql`.
+Then set the emulator vars from `.env.example` in `.env.local` and run `npm run dev`. Create an emulator user and an `admins/{uid}` document before signing in to Kitchen.
