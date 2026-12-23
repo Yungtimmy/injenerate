@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { canReadKitchen, type KitchenIdentity } from "@/lib/kitchen-access";
-import { listAdminIds } from "@/lib/saved-store";
-import { kitchenAuthMode } from "@/lib/store-mode";
+import { currentUserIsKitchenAdmin, listAdminIds } from "@/lib/saved-store";
+import { kitchenAuthMode, storeMode } from "@/lib/store-mode";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 export const LOCAL_KITCHEN_COOKIE = "injenerate.kitchen";
@@ -66,6 +66,9 @@ export async function getKitchenIdentity(): Promise<KitchenIdentity | null> {
 export async function requireKitchenAdmin(): Promise<KitchenIdentity | null> {
   const identity = await getKitchenIdentity();
   if (!identity) return null;
+  if (storeMode() === "supabase") {
+    return (await currentUserIsKitchenAdmin()) ? identity : null;
+  }
   const adminIds = await listAdminIds();
   return canReadKitchen(identity, adminIds) ? identity : null;
 }

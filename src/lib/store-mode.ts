@@ -21,7 +21,7 @@ export function localDatabaseUrl(): string | null {
 }
 
 export function supabaseConfigured(): boolean {
-  return Boolean(supabaseUrl() && supabasePublishableKey() && supabaseSecretKey());
+  return Boolean(supabaseUrl() && supabasePublishableKey());
 }
 
 export function storeMode(): StoreMode {

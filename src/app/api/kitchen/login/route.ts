@@ -6,7 +6,7 @@ import {
 } from "@/lib/kitchen-session";
 import { kitchenAuthMode } from "@/lib/store-mode";
 import { createServerSupabase } from "@/lib/supabase/server";
-import { listAdminIds } from "@/lib/saved-store";
+import { currentUserIsKitchenAdmin } from "@/lib/saved-store";
 
 export const runtime = "nodejs";
 
@@ -51,8 +51,7 @@ export async function POST(request: Request) {
   if (error || !data.user) {
     return NextResponse.json({ error: "Those admin details did not match" }, { status: 401 });
   }
-  const adminIds = await listAdminIds();
-  if (!adminIds.includes(data.user.id)) {
+  if (!(await currentUserIsKitchenAdmin())) {
     await supabase.auth.signOut();
     return NextResponse.json({ error: "This account is not a Kitchen admin" }, { status: 403 });
   }

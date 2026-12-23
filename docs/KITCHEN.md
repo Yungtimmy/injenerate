@@ -6,11 +6,14 @@ The studio can save a character, and a download also records that combination. K
 
 The v1 app was a static export. Saving and Kitchen now run as a Next.js server on Vercel:
 
-- `POST /api/characters` validates the selection against `src/data/manifest.json`, rate-limits, and writes the row.
+- `POST /api/characters` validates the selection against `src/data/manifest.json`, then calls `upsert_saved_character`.
+- That function is `security definer`. It validates through the existing trigger, rate-limits, keeps one row per visitor and combination, and upgrades a download to a save. It returns only `id`, `source`, and `name`.
 - Kitchen pages check the admin session on the server before any saved character is loaded.
-- The service/secret key stays on the server. The browser never receives it.
+- Kitchen reads use the signed-in admin session and the publishable key. RLS still allows select only when `is_kitchen_admin()` is true.
 
-Row-level security is still the database boundary. An anonymous visitor can insert a saved character and cannot read saved characters. Only an admin can read them.
+The hosted project can run with only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `SUPABASE_SECRET_KEY` is optional.
+
+Row-level security is still the database boundary. An anonymous visitor can save through the upsert function and cannot read saved characters. Only an admin can read them.
 
 If the database env vars are missing, `/studio` still works. Save and download still composite the PNG. The save request fails with a toast.
 
@@ -47,7 +50,7 @@ Catalog tables `trait_categories`, `trait_assets`, and `trait_backgrounds` are s
 - no visitor `UPDATE` or `DELETE` policies
 - catalog tables are readable, not writable, by API roles
 
-The app server writes with the secret key after validation. Direct PostgREST inserts still hit the trigger.
+The app server writes through `upsert_saved_character` with the publishable key. Direct PostgREST inserts still hit the trigger. The upsert function does not return saved-character contents to the caller.
 
 Abuse protection: 30 new combinations per visitor per hour, enforced in the trigger and again on the server. Payloads are size-capped.
 
@@ -58,15 +61,15 @@ Abuse protection: 30 new combinations per visitor per hour, enforced in the trig
 | `NEXT_PUBLIC_SUPABASE_URL` | browser + server | project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | publishable key |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | optional fallback | legacy anon key |
-| `SUPABASE_SECRET_KEY` | server only | secret key, bypasses RLS after the server checks admin |
+| `SUPABASE_SECRET_KEY` | optional, server only | secret key, not required |
 | `SUPABASE_SERVICE_ROLE_KEY` | optional fallback | legacy service role key |
 
-Never put the secret key in a `NEXT_PUBLIC_` variable.
+The required vars are the project URL and the publishable key. Never put a secret key in a `NEXT_PUBLIC_` variable.
 
 ## Create an admin
 
 1. Create a Supabase project. This repo does not create one.
-2. Run `supabase/migrations/20261223120000_saved_characters.sql` in the SQL editor.
+2. Run `supabase/migrations/20261223120000_saved_characters.sql`, then `supabase/migrations/20261223140000_publishable_upsert.sql`, in the SQL editor.
 3. In Authentication, add a user with email and password. Turn off public sign-ups if you do not want visitors creating accounts.
 4. Copy that user's UUID and insert it:
 
@@ -83,4 +86,4 @@ insert into public.admins (user_id) values ('paste-auth-user-uuid');
 bash scripts/setup-local-db.sh
 ```
 
-Then set `DATABASE_URL`, `KITCHEN_LOCAL_EMAIL`, and `KITCHEN_LOCAL_PASSWORD` in `.env.local` and run `npm run dev`. Apply the same SQL file after the local auth stub in `scripts/local-auth-stub.sql`.
+Then set `DATABASE_URL`, `KITCHEN_LOCAL_EMAIL`, and `KITCHEN_LOCAL_PASSWORD` in `.env.local` and run `npm run dev`. Apply both SQL files after the local auth stub in `scripts/local-auth-stub.sql`.

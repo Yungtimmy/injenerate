@@ -171,6 +171,42 @@ describe("row-level security", () => {
     }
   });
 
+  it("lets anon upsert through the publishable function without returning saved-character contents", async () => {
+    if (!ready || !client) return;
+    await client.query("begin");
+    try {
+      await client.query("set local role anon");
+      const result = await client.query(
+        `select * from public.upsert_saved_character($1,$2,$3::jsonb,$4,$5,$6,$7,$8,$9,$10,$11)`,
+        [
+          "2f1c0a6e-7b44-4d2a-9c1e-6a8b0d4f7777",
+          "publishable-upsert",
+          JSON.stringify({
+            body: "body-bronzy",
+            clothing: "clothing-black-leather-jacket",
+            face: "face-smile-black",
+            mask: "mask-neon-bandana",
+          }),
+          "bg-teal",
+          "Late night leather",
+          "download",
+          null,
+          null,
+          null,
+          null,
+          "abcd1234",
+        ],
+      );
+      expect(Object.keys(result.rows[0] ?? {}).sort()).toEqual(["id", "name", "source"]);
+      expect(result.rows[0]?.source).toBe("download");
+      await expect(client.query("select pick, preview_bytes from public.saved_characters")).rejects.toThrow(
+        /permission denied/i,
+      );
+    } finally {
+      await client.query("rollback");
+    }
+  });
+
   it("keeps one row per visitor and combination and upgrades download to save", async () => {
     if (!ready || !client) return;
     const visitor = "2f1c0a6e-7b44-4d2a-9c1e-6a8b0d4f5555";
