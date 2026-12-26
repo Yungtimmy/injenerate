@@ -74,6 +74,11 @@ function getPool(): Pool {
   return pool;
 }
 
+/** Shared connection pool for server-only catalog work. */
+export function getPgPool(): Pool {
+  return getPool();
+}
+
 function getPublishableClient(): SupabaseClient {
   const url = supabaseUrl();
   const key = supabasePublishableKey();
