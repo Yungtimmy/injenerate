@@ -133,7 +133,8 @@ export function validateManifest(manifest: Manifest): string[] {
 
   for (const category of manifest.categories) {
     const inCategory = manifest.assets.filter((asset) => asset.category === category.id);
-    if (inCategory.length === 0) errors.push(`category ${category.id} has no assets`);
+    // Optional categories can be empty (a fresh "Hair" category before the first upload).
+    if (inCategory.length === 0 && category.required) errors.push(`category ${category.id} has no assets`);
     if (category.required && !category.defaultAssetId) {
       errors.push(`required category ${category.id} has no defaultAssetId`);
     }
@@ -165,12 +166,33 @@ function loadManifest(): Manifest {
 
 export const manifest: Manifest = loadManifest();
 
-export const categories: Category[] = [...manifest.categories].sort(
-  (a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id),
-);
+export const categories: Category[] = sortCategories(manifest.categories);
 
-const assetMap = new Map(manifest.assets.map((asset) => [asset.id, asset]));
-const categoryMap = new Map(categories.map((category) => [category.id, category]));
+let assetMap = new Map(manifest.assets.map((asset) => [asset.id, asset]));
+let categoryMap = new Map(categories.map((category) => [category.id, category]));
+
+function sortCategories(list: Category[]): Category[] {
+  return [...list].sort((a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id));
+}
+
+/**
+ * Replace the in-memory catalog with a newer one (for example after a trait is uploaded).
+ * The exported `manifest` and `categories` keep their identity so existing imports stay valid.
+ */
+export function hydrateManifest(next: Manifest): void {
+  const parsed = manifestSchema.parse(next);
+  const errors = validateManifest(parsed);
+  if (errors.length > 0) throw new Error(`Invalid manifest:\n${errors.join("\n")}`);
+  manifest.version = parsed.version;
+  manifest.canvas = parsed.canvas;
+  if (parsed.notes !== undefined) manifest.notes = parsed.notes;
+  manifest.categories = parsed.categories;
+  manifest.assets = parsed.assets;
+  manifest.backgrounds = parsed.backgrounds;
+  categories.splice(0, categories.length, ...sortCategories(parsed.categories));
+  assetMap = new Map(parsed.assets.map((asset) => [asset.id, asset]));
+  categoryMap = new Map(categories.map((category) => [category.id, category]));
+}
 
 export function assetById(id: string | null | undefined): Asset | null {
   if (!id) return null;
