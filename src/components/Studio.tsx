@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Footer } from "@/components/Footer";
 import { Wordmark } from "@/components/Wordmark";
 import { resolveRenderStack } from "@/lib/layers";
-import { assetById, assetsInCategory, groupKey, groupsOf } from "@/lib/manifest";
+import { assetById, assetsInCategory, groupKey, groupsOf, hydrateManifest } from "@/lib/manifest";
 import {
   BACKGROUND_CATEGORY_ID,
   backgroundOptions,
@@ -34,21 +34,36 @@ function useStudio() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const encoded = params.get("c");
-    let next = initialStudioState();
-    if (encoded) {
-      const decoded = decodeConfig(encoded);
-      if (decoded) next = decoded;
-    }
-    const active = params.get("active");
-    if (active && studioCategoryIds().includes(active)) {
-      next = { ...next, activeId: active };
-    }
-    // Static HTML is the default character. ?c= is external state, applied after mount so hydration matches.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setState(next);
-    setReady(true);
+    let cancelled = false;
+    const apply = () => {
+      const params = new URLSearchParams(window.location.search);
+      const encoded = params.get("c");
+      let next = initialStudioState();
+      if (encoded) {
+        const decoded = decodeConfig(encoded);
+        if (decoded) next = decoded;
+      }
+      const active = params.get("active");
+      if (active && studioCategoryIds().includes(active)) {
+        next = { ...next, activeId: active };
+      }
+      // Static HTML is the default character. ?c= is external state, applied after mount so hydration matches.
+      setState(next);
+      setReady(true);
+    };
+    // Load the trait list the server has now (it includes traits added in Upload).
+    fetch("/api/traits", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((fresh) => {
+        if (fresh) hydrateManifest(fresh);
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) apply();
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

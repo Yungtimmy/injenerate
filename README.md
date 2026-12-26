@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the dev server. `/` is the landing page; the builder is at `/studio`. Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Save character stores the current traits in the database for Kitchen. Download Character writes `injenerate-<hash>.png` at 2048 × 2048 and also records that combination. The URL `?c=` restores that character. Kitchen at `/kitchen` shows the saved characters.
+Open the dev server. `/` is the landing page; the builder is at `/studio`. Trait upload and editing is at `/upload` (password-protected, see [docs/UPLOAD.md](docs/UPLOAD.md)). Arrows cycle traits (optional categories include None). Background is the fifth rail item and phone chip. Its panel has Plain (None / transparent, and upload) and Scenes (the 21 image backgrounds). It defaults to transparent, randomize includes it, and a chosen scene is drawn first at full frame. Save character stores the current traits in the database for Kitchen. Download Character writes `injenerate-<hash>.png` at 2048 × 2048 and also records that combination. The URL `?c=` restores that character. Kitchen at `/kitchen` shows the saved characters.
 
 Keyboard: ← → cycle the active category, ↑ ↓ change category.
 
@@ -41,3 +41,4 @@ The app now runs as a Next.js server so save validation can stay on the server. 
 - [docs/BUILD.md](docs/BUILD.md) — repo map and the scale rule
 - [docs/INJECTIVE.md](docs/INJECTIVE.md) — minting seam (not built)
 - [docs/KITCHEN.md](docs/KITCHEN.md) — saved characters, RLS, and the public Kitchen gallery
+- [docs/UPLOAD.md](docs/UPLOAD.md) — password-protected trait upload at `/upload`
