@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SaveValidationError, validateSaveRequest } from "@/lib/save-character";
 import { upsertSavedCharacter } from "@/lib/saved-store";
+import { refreshManifestFromDisk } from "@/lib/manifest-disk";
 import { storeMode } from "@/lib/store-mode";
 
 export const runtime = "nodejs";
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
   }
 
   try {
+    await refreshManifestFromDisk();
     const validated = validateSaveRequest(body);
     const saved = await upsertSavedCharacter(validated);
     return NextResponse.json({
