@@ -43,7 +43,7 @@ export function UploadLogin() {
           <span className="k">Upload</span>
         </div>
         <h1>Trait upload</h1>
-        <p>Enter the upload password to add, edit and remove traits.</p>
+        <p>Enter the password to add and edit traits.</p>
         <label className="field">
           Password
           <input
@@ -62,7 +62,7 @@ export function UploadLogin() {
           </p>
         ) : null}
         <button type="submit" className="btn" disabled={busy || password.length === 0}>
-          {busy ? "Checking…" : "Unlock upload"}
+          {busy ? "Checking…" : "Unlock"}
         </button>
       </form>
     </div>

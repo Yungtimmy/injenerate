@@ -19,7 +19,9 @@
    - adds the asset to the catalog manifest, including `scale = 4800 / image width`, so any square size lines up on the artboard.
 3. **Edit a trait.** Rename it, change its rarity tier, or replace its image (same file name, new pixels; the scale is recalculated).
 4. **Reorder.** Move a trait up or down in its category.
-5. **Delete.** Delete a trait or an empty category. The default trait of a category and the last trait of a category are kept.
+5. **Delete.** Delete a trait, or delete a category together with all of its traits. The default trait of a category and the last trait of a category are kept, and at least one category must stay.
+
+Trait names must be unique inside a category. A duplicate name is rejected with a clear error.
 
 After a change, reload `/studio`. The studio fetches `/api/traits` when it opens, so traits from the manifest on disk replace the built-in list.
 

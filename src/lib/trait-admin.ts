@@ -187,12 +187,14 @@ export async function deleteCategory(id: string): Promise<Manifest> {
     throw new TraitAdminError("Keep at least one category");
   }
   const owned = manifest.assets.filter((asset) => asset.category === category.id);
-  if (owned.length > 0) {
-    throw new TraitAdminError(`Delete the ${owned.length} trait${owned.length === 1 ? "" : "s"} in ${category.label} first`);
+  const remaining = manifest.assets.filter((asset) => asset.category !== category.id);
+  if (remaining.length === 0) {
+    throw new TraitAdminError(`Add a trait to another category before deleting ${category.label}`);
   }
   const candidate: Manifest = {
     ...manifest,
     categories: manifest.categories.filter((item) => item.id !== category.id),
+    assets: remaining,
   };
   assertValid(candidate);
   await writeManifestToDisk(candidate);
@@ -210,6 +212,14 @@ export async function addTrait(input: {
   if (typeof input.category !== "string") throw new TraitAdminError("Pick a category for this trait");
   const category = findCategory(manifest, input.category);
   const name = cleanText(input.name, "Trait name", MAX_TRAIT_NAME);
+  const lowerName = name.toLowerCase();
+  if (
+    manifest.assets.some(
+      (asset) => asset.category === category.id && asset.name.toLowerCase() === lowerName,
+    )
+  ) {
+    throw new TraitAdminError(`A trait called "${name}" already exists in ${category.label}`);
+  }
   const tier = normalizeTier(input.tier);
   const info = await inspectPng(input.image);
 
@@ -252,7 +262,21 @@ export async function updateTrait(
   const manifest = await readManifestRawFromDisk();
   const asset = findAsset(manifest, id);
 
-  if (input.name !== undefined) asset.name = cleanText(input.name, "Trait name", MAX_TRAIT_NAME);
+  if (input.name !== undefined) {
+    const name = cleanText(input.name, "Trait name", MAX_TRAIT_NAME);
+    const lowerName = name.toLowerCase();
+    const clash = manifest.assets.some(
+      (item) =>
+        item.id !== asset.id &&
+        item.category === asset.category &&
+        item.name.toLowerCase() === lowerName,
+    );
+    if (clash) {
+      const category = findCategory(manifest, asset.category);
+      throw new TraitAdminError(`A trait called "${name}" already exists in ${category.label}`);
+    }
+    asset.name = name;
+  }
   if (input.tier !== undefined) {
     const tier = normalizeTier(input.tier);
     if (tier) asset.tier = tier;
