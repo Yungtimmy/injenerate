@@ -1,3 +1,5 @@
+/* Trait upload page: login and manager. Scoped to .upload-login and .upload-shell. */
+
 .upload-login,
 .upload-shell {
   min-height: 100vh;
@@ -5,18 +7,20 @@
   color: var(--t1);
 }
 
+/* ---------- login ---------- */
+
 .upload-login {
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 20px 16px;
 }
 
 .upload-login .box {
-  width: min(400px, 100%);
+  width: min(380px, 100%);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 28px;
+  padding: 28px 24px;
 }
 
 .upload-login .brand,
@@ -40,6 +44,7 @@
   margin-top: 20px;
   font-size: 24px;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .upload-login p {
@@ -64,7 +69,8 @@
   border: 1px solid var(--line2);
   background: var(--deep);
   padding: 0 12px;
-  font-size: 15px;
+  font-family: inherit;
+  font-size: 16px;
   color: var(--t1);
   outline: none;
 }
@@ -76,6 +82,7 @@
 .upload-login .err {
   margin-top: 12px;
   color: #e0b4a2;
+  font-size: 13px;
 }
 
 .upload-login .btn {
@@ -89,7 +96,12 @@
   font-weight: 500;
 }
 
+/* ---------- header ---------- */
+
 .upload-top {
+  position: sticky;
+  top: 0;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -99,15 +111,21 @@
   background: var(--deep);
 }
 
+.upload-top .short {
+  display: none;
+}
+
 .upload-main {
-  width: min(1180px, 100%);
+  --pad: 20px;
+  width: min(1100px, 100%);
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 28px var(--pad) 80px;
 }
 
 .upload-head h1 {
   font-size: 26px;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .upload-head p {
@@ -116,158 +134,186 @@
   line-height: 1.5;
 }
 
-.upload-notice {
+/* ---------- toast ---------- */
+
+.upload-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 20;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 12px 14px;
+  gap: 10px;
+  width: min(440px, calc(100% - 24px));
+  padding: 12px 8px 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--line2);
-  background: var(--card);
+  background: var(--raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-.upload-notice.ok {
+.upload-toast.ok {
   border-color: rgba(201, 161, 74, 0.55);
 }
 
-.upload-notice.warn {
+.upload-toast.warn {
   border-color: rgba(224, 180, 162, 0.55);
 }
 
-.upload-notice.err {
+.upload-toast.err {
   border-color: rgba(224, 130, 110, 0.7);
   color: #f0c2b3;
 }
 
-.upload-notice span {
+.upload-toast span {
   flex: 1;
+  min-width: 0;
 }
 
-.upload-notice button {
+.upload-toast button {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0;
+  border-radius: 8px;
   color: var(--t3);
   font-size: 18px;
   line-height: 1;
 }
 
+.upload-toast button:hover {
+  color: var(--t1);
+  background: var(--hi);
+}
+
+/* ---------- layout ---------- */
+
 .upload-cols {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
   gap: 24px;
   margin-top: 22px;
   align-items: start;
 }
 
-.upload-cats {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
+.upload-shell .upload-cats {
   position: sticky;
-  top: 16px;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
-.upload-cats h2,
-.upload-cats h3 {
+.upload-shell .upload-cats h2 {
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--t3);
+  padding: 0 12px;
 }
 
-.upload-cats nav {
+.upload-shell .upload-cats nav {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-top: 10px;
 }
 
-.cat {
+.upload-shell .cat {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
   color: var(--t2);
   text-align: left;
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
 }
 
-.cat:hover {
+.upload-shell .cat:hover {
+  background: var(--card);
+  color: var(--t1);
+}
+
+.upload-shell .cat.on {
   background: var(--raised);
   color: var(--t1);
 }
 
-.cat.on {
-  background: var(--raised);
-  color: var(--t1);
+.upload-shell .cat .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.cat .ct {
+.upload-shell .cat .ct {
   margin-left: auto;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--t3);
 }
 
+/* ---------- collapsible blocks ---------- */
+
+.upload-shell details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.upload-shell details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.upload-shell details > summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--t3);
+}
+
+.upload-shell details[open] > summary::after {
+  content: "–";
+}
+
 .new-cat {
-  margin-top: 18px;
-  padding-top: 16px;
   border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.new-cat > summary {
+  padding: 4px 12px;
+  font-size: 13px;
+  color: var(--t2);
+}
+
+.new-cat > summary:hover {
+  color: var(--t1);
+}
+
+.new-cat-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  align-items: flex-start;
+  padding: 10px 12px 0;
 }
 
-.upload-traits {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
+/* ---------- fields and buttons ---------- */
 
-.cat-head,
-.add-trait {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-}
-
-.cat-head h2 {
-  font-size: 20px;
-  font-weight: 500;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.cat-editor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.add-trait h3 {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.add-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) 150px minmax(0, 1.4fr) auto;
-  gap: 10px;
-  align-items: end;
-  margin-top: 12px;
-}
-
-.fld {
+.upload-shell .fld {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -276,12 +322,8 @@
   min-width: 0;
 }
 
-.fld.small {
-  width: 130px;
-}
-
-.fld input,
-.fld select {
+.upload-shell .fld input,
+.upload-shell .fld select {
   height: 40px;
   width: 100%;
   border-radius: 9px;
@@ -289,55 +331,190 @@
   background: var(--deep);
   color: var(--t1);
   padding: 0 10px;
+  font-family: inherit;
   font-size: 14px;
   outline: none;
 }
 
-.fld input:focus,
-.fld select:focus {
+.upload-shell .fld input.focus-visible,
+.upload-shell .fld select.focus-visible {
   border-color: var(--accent);
 }
 
-.fld input[type="file"] {
-  padding: 6px;
+.upload-shell .fld input[type="file"] {
   height: auto;
   min-height: 40px;
+  padding: 6px 8px;
   font-size: 13px;
   color: var(--t2);
 }
 
-.btn-sm {
-  height: 34px;
+.upload-shell .fld input[type="file"]::file-selector-button {
+  height: 26px;
+  margin-right: 10px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line2);
+  background: var(--raised);
+  color: var(--t1);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.upload-shell .btn-sm {
+  height: 36px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid var(--line2);
   color: var(--t1);
   font-size: 13px;
   white-space: nowrap;
+  transition: background-color 0.15s var(--ease);
 }
 
-.btn-sm:hover:not(:disabled) {
+.upload-shell .btn-sm:hover:not(:disabled) {
   background: var(--raised);
 }
 
-.btn-sm.pri {
+.upload-shell .btn-sm.pri {
   background: var(--t1);
   border-color: var(--t1);
   color: var(--deep);
   font-weight: 500;
 }
 
-.btn-sm.danger {
+.upload-shell .btn-sm.pri:hover:not(:disabled) {
+  background: #f7f2e9;
+}
+
+.upload-shell .btn-sm.danger {
   color: #e0b4a2;
   border-color: rgba(224, 180, 162, 0.35);
 }
 
-.hint {
+.upload-shell .btn-sm.danger:hover:not(:disabled) {
+  background: rgba(224, 130, 110, 0.12);
+}
+
+.upload-shell .icon-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--t2);
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.upload-shell .icon-btn:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--t1);
+}
+
+.upload-shell .icon-btn.danger:hover:not(:disabled) {
+  background: rgba(224, 130, 110, 0.12);
+  color: #f0c2b3;
+}
+
+.upload-shell .hint {
   margin-top: 10px;
   font-size: 12px;
   line-height: 1.5;
   color: var(--t3);
 }
+
+/* ---------- category panel ---------- */
+
+.upload-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cat-panel,
+.add-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.cat-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cat-title h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.cat-title .count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t3);
+}
+
+.cat-settings {
+  margin-top: 10px;
+}
+
+.cat-settings > summary {
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--t3);
+}
+
+.cat-settings > summary:hover {
+  color: var(--t1);
+}
+
+.cat-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cat-editor .fld {
+  flex: 1 1 160px;
+  max-width: 260px;
+}
+
+.cat-editor .fld.layer {
+  flex: 0 1 110px;
+  max-width: 110px;
+}
+
+.add-panel > summary {
+  padding: 2px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--t1);
+}
+
+.add-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1.1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.add-grid .btn {
+  height: 40px;
+  padding: 0 16px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* ---------- trait rows ---------- */
 
 .trait-list {
   display: flex;
@@ -345,11 +522,11 @@
   gap: 10px;
 }
 
-.empty {
+.upload-shell .empty {
   color: var(--t3);
   font-size: 14px;
   line-height: 1.5;
-  padding: 14px 0;
+  padding: 10px 2px;
 }
 
 .trait-row {
@@ -361,9 +538,13 @@
   border-radius: 14px;
 }
 
+.trait-row:focus-within {
+  border-color: var(--line2);
+}
+
 .trait-thumb {
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   flex: none;
   border-radius: 10px;
   border: 1px solid var(--line2);
@@ -371,13 +552,8 @@
   display: grid;
   place-items: center;
   background-color: var(--deep);
-  background-image:
-    linear-gradient(45deg, rgba(239, 233, 222, 0.05) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(239, 233, 222, 0.05) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(239, 233, 222, 0.05) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(239, 233, 222, 0.05) 75%);
+  background-image: conic-gradient(rgba(239, 233, 222, 0.045) 25%, transparent 0 50%, rgba(239, 233, 222, 0.045) 0 75%, transparent 0);
   background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
 .trait-thumb img {
@@ -387,56 +563,231 @@
   display: block;
 }
 
-.trait-fields {
+.trait-main {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trait-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px;
-  gap: 10px 12px;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 10px;
   align-items: end;
 }
 
 .trait-actions {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
+  gap: 8px;
 }
 
-.trait-meta {
-  grid-column: 1 / -1;
+.trait-tools {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--t3);
-  word-break: break-all;
+  gap: 2px;
+  margin-left: auto;
 }
 
-@media (max-width: 860px) {
+/* ---------- tablet and phone layout ---------- */
+
+@media (max-width: 940px) {
   .upload-cols {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .upload-cats {
-    position: static;
+  .upload-shell .upload-cats {
+    display: contents;
+  }
+
+  .upload-shell .upload-cats h2 {
+    display: none;
+  }
+
+  .upload-shell .upload-cats nav {
+    order: 1;
+    position: sticky;
+    top: 56px;
+    z-index: 5;
+    flex: none;
+    flex-direction: row;
+    gap: 6px;
+    width: calc(100% + var(--pad) * 2);
+    overflow-x: auto;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 10px var(--pad);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .upload-shell .upload-cats nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .upload-shell .cat {
+    flex: none;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line2);
+    background: transparent;
+  }
+
+  .upload-shell .cat:hover {
+    background: var(--raised);
+  }
+
+  .upload-shell .cat .ct {
+    margin-left: 4px;
+  }
+
+  .upload-shell .cat.on {
+    background: var(--t1);
+    border-color: var(--t1);
+    color: var(--deep);
+  }
+
+  .upload-shell .cat.on .ct {
+    color: rgba(18, 17, 15, 0.65);
+  }
+
+  .upload-shell .upload-traits {
+    order: 2;
+  }
+
+  .upload-shell .new-cat {
+    order: 3;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: var(--card);
+  }
+
+  .upload-shell .new-cat > summary {
+    padding: 2px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--t1);
+  }
+
+  .upload-shell .new-cat-form {
+    padding: 10px 0 0;
+  }
+
+  .upload-shell .new-cat-form .btn-sm {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .upload-main {
+    --pad: 16px;
+    padding-top: 18px;
+  }
+
+  .upload-top {
+    gap: 8px;
+    padding: 0 12px 0 16px;
+  }
+
+  .upload-top .k,
+  .upload-top .wide {
+    display: none;
+  }
+
+  .upload-top .short {
+    display: inline;
+  }
+
+  .upload-top .btn.sec {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .upload-toast {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .upload-shell .fld input,
+  .upload-shell .fld select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .upload-shell .fld input[type="file"] {
+    height: auto;
+    font-size: 13px;
+  }
+
+  .upload-shell .btn-sm,
+  .upload-shell .icon-btn {
+    height: 42px;
+  }
+
+  .upload-shell .icon-btn {
+    width: 42px;
+  }
+
+  .cat-panel,
+  .add-panel {
+    padding: 14px;
+  }
+
+  .cat-editor .fld,
+  .cat-editor .fld.layer {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .cat-editor .btn-sm {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .add-grid {
     grid-template-columns: 1fr;
   }
 
-  .fld.small {
-    width: 100%;
+  .add-grid .btn {
+    height: 44px;
   }
 
   .trait-row {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px;
+  }
+
+  .trait-thumb {
+    grid-column: 1;
+    grid-row: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+  }
+
+  .trait-main {
+    display: contents;
   }
 
   .trait-fields {
+    grid-column: 2;
+    grid-row: 1;
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .trait-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .trait-tools {
+    margin-left: 0;
   }
 }
