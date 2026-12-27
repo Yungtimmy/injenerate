@@ -336,8 +336,8 @@
   outline: none;
 }
 
-.upload-shell .fld input.focus-visible,
-.upload-shell .fld select.focus-visible {
+.upload-shell .fld input:focus,
+.upload-shell .fld select:focus {
   border-color: var(--accent);
 }
 
