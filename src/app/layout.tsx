@@ -20,7 +20,7 @@ const siteDescription =
   "Build an Injective character from stacked trait layers and download the PNG. Off-chain studio, v1.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://injenerate.vercel.app"),
+  metadataBase: new URL("https://www.injenerate.art"),
   title: "INJENERATE",
   description: siteDescription,
   openGraph: {
