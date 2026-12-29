@@ -16,9 +16,33 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const siteDescription =
+  "Build an Injective character from stacked trait layers and download the PNG. Off-chain studio, v1.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://injenerate.vercel.app"),
   title: "INJENERATE",
-  description: "Build an Injective character from stacked trait layers and download the PNG. Off-chain studio, v1.",
+  description: siteDescription,
+  openGraph: {
+    title: "INJENERATE",
+    description: siteDescription,
+    siteName: "INJENERATE",
+    type: "website",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 480,
+        height: 480,
+        alt: "INJENERATE character with a teal cap, skull face and purple superbased shirt on a yellow background",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "INJENERATE",
+    description: siteDescription,
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
